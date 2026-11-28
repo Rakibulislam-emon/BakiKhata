@@ -5,6 +5,7 @@ import { CustomerDetail } from "@/components/CustomerDetail";
 import { useMemo, useState, useEffect } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { toast } from "sonner";
+import { getDailyCreditSummary } from "@/lib/dailyCreditSummary";
 
 interface CustomerTransactionsViewProps {
   backPath: string; // Dynamic back navigation
@@ -121,6 +122,10 @@ export const CustomerTransactionsView = ({
       sinceLastPayment,
     };
   }, [selectedCustomerData]);
+  const todayCreditSummary = useMemo(
+    () => getDailyCreditSummary(selectedCustomerData.transactions),
+    [selectedCustomerData.transactions],
+  );
 
   // Handlers
   const handleSubmit = async (e: React.FormEvent) => {
@@ -281,6 +286,7 @@ export const CustomerTransactionsView = ({
     <CustomerDetail
       customer={selectedCustomerData}
       totals={customerTotals}
+      todayCreditSummary={todayCreditSummary}
       runningBalances={customerTotals.runningBalances}
       onBack={() => router.push(backPath)} // Use dynamic back path
       onDeleteAll={handleDeleteAllTransactions}

@@ -3,7 +3,7 @@
 import { useAuth } from "@/hooks/useAuth";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { Auth } from "@/components/Auth";
+import { LandingPage } from "@/components/landing/LandingPage";
 
 export default function RootPage() {
   const { session, loading } = useAuth();
@@ -25,5 +25,5 @@ export default function RootPage() {
 
   if (session) return null;
 
-  return <Auth />;
+  return <LandingPage />;
 }

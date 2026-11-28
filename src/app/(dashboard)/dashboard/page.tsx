@@ -7,9 +7,7 @@ import { FullPageLoader } from "@/components/ui/LoadingSpinner";
 import { useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import { toast } from "sonner";
-import { Plus, BarChart3, TrendingUp } from "lucide-react";
-import { useAuth } from "@/hooks/useAuth";
-import { m } from "@/lib/framer";
+import { BarChart3 } from "lucide-react";
 import {
   format,
   subDays,
@@ -30,10 +28,13 @@ const AnalyticsChart = dynamic(
     ),
   {
     loading: () => (
-      <div className="w-full h-[300px] flex items-center justify-center bg-slate-50/50 dark:bg-slate-800/50 rounded-3xl animate-pulse">
+      <div
+        role="status"
+        className="flex h-[320px] w-full items-center justify-center rounded-xl bg-slate-50 text-slate-500"
+      >
         <div className="flex flex-col items-center gap-2">
-          <BarChart3 className="w-8 h-8 text-slate-300 dark:text-slate-600 animate-bounce" />
-          <span className="text-xs font-bold text-slate-300 dark:text-slate-600">
+          <BarChart3 aria-hidden="true" className="h-7 w-7 text-slate-400" />
+          <span className="text-sm">
             চার্ট লোড হচ্ছে...
           </span>
         </div>
@@ -46,7 +47,6 @@ const AnalyticsChart = dynamic(
 type Granularity = "day" | "week" | "month";
 
 export default function DashboardPage() {
-  const { session } = useAuth();
   const [granularity, setGranularity] = useState<Granularity>("week");
 
   const {
@@ -250,125 +250,116 @@ export default function DashboardPage() {
     return <FullPageLoader />;
   }
 
-  // Get user's first name
-  const userName = session?.user?.user_metadata?.name || "User";
-  const firstName = userName.split(" ")[0];
+  const dashboardDate = new Date();
 
   return (
-    <div className="relative space-y-8 pb-32 pt-4">
-      {/* Ambient background elements */}
-      
+    <div className="space-y-6 pb-24">
+      <header className="flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            ব্যবসার সারাংশ
+          </h1>
+          <p className="mt-1 hidden text-sm text-slate-500 sm:block">
+            পাওনা, জমা ও সাম্প্রতিক লেনদেন এক নজরে
+          </p>
+        </div>
+        <time className="shrink-0 text-right text-xs text-slate-500 sm:text-sm">
+          <span className="sm:hidden">
+            {format(dashboardDate, "d MMMM", { locale: bn })}
+          </span>
+          <span className="hidden sm:inline">
+            {format(dashboardDate, "EEEE, d MMMM yyyy", { locale: bn })}
+          </span>
+        </time>
+      </header>
 
-      <div className="relative z-10 space-y-8">
-        {/* Header Section */}
-        <m.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-        >
-          <BentoStats
-            totalBaki={totalBaki}
-            totalDena={totalDena}
-            todayBaki={todayBaki}
-            todayJoma={todayJoma}
-            transactionCount={transactions.length}
-            customerCount={customerSummaries}
+      <BentoStats
+        totalBaki={totalBaki}
+        totalDena={totalDena}
+        todayBaki={todayBaki}
+        todayJoma={todayJoma}
+        transactionCount={transactions.length}
+        customerCount={customerSummaries}
+      />
+
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-5">
+        <div className="min-w-0 xl:col-span-3">
+          <RecentTransactions
+            transactions={recentTransactions}
+            onClearRecent={handleClearRecent}
+            onDeleteTransaction={handleDeleteTransaction}
           />
-        </m.div>
+        </div>
 
-        <m.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="grid grid-cols-1 lg:grid-cols-3 gap-8"
+        <section
+          aria-labelledby="dashboard-trends-title"
+          className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 xl:col-span-2"
         >
-          <div className="lg:col-span-2">
-            <RecentTransactions
-              transactions={recentTransactions}
-              onClearRecent={handleClearRecent}
-              onDeleteTransaction={handleDeleteTransaction}
-            />
-          </div>
-          <div className="lg:col-span-1">
-            <div className="bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl rounded-[2.5rem] p-6 border border-white/20 dark:border-white/5 h-full flex flex-col gap-8 group overflow-hidden">
-              <div className="flex flex-col gap-6">
-                {/* Simplified Header */}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-2xl bg-primary-500/10 flex items-center justify-center">
-                      <BarChart3 className="w-5 h-5 text-primary-500" />
-                    </div>
-                    <div className="flex flex-col">
-                      <h3 className="text-sm font-black text-slate-900 dark:text-white tracking-tight uppercase text-nowrap">
-                        ট্রেন্ড বিশ্লেষণ
-                      </h3>
-                      <p className="text-[10px] font-bold text-slate-400">
-                        অ্যানালিটিক্স
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl">
-                    {(["day", "week", "month"] as Granularity[]).map((g) => (
-                      <button
-                        key={g}
-                        onClick={() => setGranularity(g)}
-                        className={`px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all ${
-                          granularity === g
-                            ? "bg-white dark:bg-slate-700 text-primary-600 dark:text-white shadow-sm"
-                            : "text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
-                        }`}
-                      >
-                        {g === "day" ? "দিন" : g === "week" ? "সপ্তাহ" : "মাস"}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Simplified 3-Metric View */}
-                <div className="grid grid-cols-3 gap-3 p-4 rounded-3xl bg-white dark:bg-slate-800/60 shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-white/5 relative overflow-hidden">
-                  <div className="space-y-1 relative z-10">
-                    <p className="text-[8px] font-black uppercase tracking-[0.2em] text-slate-400">
-                      মোট পাওনা
-                    </p>
-                    <p className="text-[11px] font-black text-emerald-600 dark:text-emerald-400 font-mono">
-                      {formatCurrency(periodStats.receivable)}
-                    </p>
-                  </div>
-                  <div className="space-y-1 relative z-10">
-                    <p className="text-[8px] font-black uppercase tracking-[0.2em] text-slate-400">
-                      মোট জমা
-                    </p>
-                    <p className="text-[11px] font-black text-indigo-600 dark:text-indigo-400 font-mono">
-                      {formatCurrency(periodStats.payable)}
-                    </p>
-                  </div>
-                  <div className="space-y-1 relative z-10 border-l border-slate-100 dark:border-white/5 pl-3">
-                    <p className="text-[8px] font-black uppercase tracking-[0.2em] text-indigo-400">
-                      মোট আদায়
-                    </p>
-                    <p className="text-[11px] font-black text-indigo-600 dark:text-indigo-400 font-mono">
-                      {formatCurrency(periodStats.paid)}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex-1 w-full min-h-[300px] flex items-center justify-center">
-                <AnalyticsChart data={chartData} />
-              </div>
-
-              <div className="pt-4 border-t border-slate-100 dark:border-white/5 flex items-center justify-center gap-2">
-                <TrendingUp className="w-3 h-3 text-emerald-500 animate-pulse" />
-                <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest text-center opacity-70">
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h2
+                  id="dashboard-trends-title"
+                  className="text-lg font-semibold text-slate-900"
+                >
+                  লেনদেনের প্রবণতা
+                </h2>
+                <p className="mt-1 text-sm text-slate-500">
                   {granularity === "day"
-                    ? "আজকের রিয়েল-টাইম ট্রেন্ড"
-                    : `গত ${granularity === "week" ? "৭" : "৩০"} দিনের লেনদেন`}
+                    ? "আজকের হিসাব"
+                    : `গত ${granularity === "week" ? "৭" : "৩০"} দিনের হিসাব`}
+                </p>
+              </div>
+
+              <div
+                role="group"
+                aria-label="চার্টের সময়সীমা"
+                className="flex w-fit items-center gap-1 rounded-xl bg-slate-100 p-1"
+              >
+                {(["day", "week", "month"] as Granularity[]).map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    aria-pressed={granularity === item}
+                    onClick={() => setGranularity(item)}
+                    className={`min-h-11 rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 ${
+                      granularity === item
+                        ? "bg-white text-primary-800 shadow-sm"
+                        : "text-slate-600 hover:text-slate-900"
+                    }`}
+                  >
+                    {item === "day" ? "দিন" : item === "week" ? "সপ্তাহ" : "মাস"}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid min-w-0 grid-cols-3 gap-2 border-y border-slate-100 py-4">
+              <div className="min-w-0">
+                <p className="text-xs text-slate-500 sm:text-sm">পাওনা</p>
+                <p className="mt-1 whitespace-nowrap text-sm font-semibold text-emerald-700 sm:text-base">
+                  {formatCurrency(periodStats.receivable)}
+                </p>
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs text-slate-500 sm:text-sm">জমা</p>
+                <p className="mt-1 whitespace-nowrap text-sm font-semibold text-indigo-700 sm:text-base">
+                  {formatCurrency(periodStats.payable)}
+                </p>
+              </div>
+              <div className="min-w-0 border-l border-slate-100 pl-2 sm:pl-3">
+                <p className="text-xs text-slate-500 sm:text-sm">আদায়</p>
+                <p className="mt-1 whitespace-nowrap text-sm font-semibold text-slate-800 sm:text-base">
+                  {formatCurrency(periodStats.paid)}
                 </p>
               </div>
             </div>
+
+            <div className="min-h-[320px] w-full min-w-0">
+              <AnalyticsChart data={chartData} />
+            </div>
           </div>
-        </m.div>
+        </section>
       </div>
     </div>
   );

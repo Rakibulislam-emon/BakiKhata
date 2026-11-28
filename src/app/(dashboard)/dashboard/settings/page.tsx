@@ -4,7 +4,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useTransactionsContext } from "@/context/TransactionsContext";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
-import { User, LogOut, Trash2, Shield } from "lucide-react";
+import { LogOut, Trash2, Shield, Mail } from "lucide-react";
 import {
   Card,
   CardContent,
@@ -12,9 +12,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -78,98 +77,99 @@ export default function SettingsPage() {
   const userInitial = session?.user?.email?.[0]?.toUpperCase() || "U";
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8 pb-10">
-      <div>
-        <h1 className="text-3xl font-bold text-secondary-900 tracking-tight">
+    <div className="max-w-3xl mx-auto space-y-6 pb-28">
+      <header>
+        <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mb-1">
+          অ্যাকাউন্ট
+        </p>
+        <h1 className="text-2xl font-semibold text-slate-900 dark:text-white tracking-tight">
           সেটিংস
         </h1>
-        <p className="text-secondary-500 mt-2 text-lg">
-          আপনার অ্যাকাউন্ট এবং অ্যাপ প্রিফারেন্স ম্যানেজ করুন
+        <p className="text-slate-600 dark:text-slate-400 mt-1">
+          প্রোফাইল এবং অ্যাকাউন্টের কার্যক্রম পরিচালনা করুন।
         </p>
-      </div>
+      </header>
 
-      <div className="grid gap-6">
-        {/* Profile Section */}
-        <Card>
-          <CardHeader className="pb-4">
-            <CardTitle>প্রোফাইল</CardTitle>
-            <CardDescription>আপনার ব্যক্তিগত তথ্য</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-center gap-4 md:gap-6">
-              <Avatar className="h-16 w-16 md:h-20 md:w-20 border-2 border-secondary-100">
-                <AvatarImage src="" />
-                <AvatarFallback className="text-xl md:text-2xl bg-primary-100 text-primary-700">
-                  {userInitial}
-                </AvatarFallback>
-              </Avatar>
-              <div className="space-y-1">
-                <h3 className="text-lg font-semibold text-secondary-900">
-                  {session?.user?.email?.split("@")[0] || "ব্যবহারকারী"}
-                </h3>
-                <p className="text-secondary-500 text-sm">
-                  {session?.user?.email}
-                </p>
-                <Badge
-                  variant="secondary"
-                  className="mt-2 bg-emerald-100 text-emerald-700 hover:bg-emerald-100"
-                >
-                  ভেরিফাইড অ্যাকাউন্ট
-                </Badge>
-              </div>
+      <Card className="rounded-2xl border-slate-200 dark:border-white/10 shadow-sm">
+        <CardHeader className="pb-3">
+          <CardTitle className="text-lg">প্রোফাইল</CardTitle>
+          <CardDescription>আপনার লগইন অ্যাকাউন্টের তথ্য</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="flex items-center gap-4">
+            <Avatar className="h-14 w-14 border border-slate-200 dark:border-white/10">
+              <AvatarFallback className="text-xl bg-primary-100 text-primary-700">
+                {userInitial}
+              </AvatarFallback>
+            </Avatar>
+            <div className="space-y-1 min-w-0">
+              <h2 className="text-base font-semibold text-slate-900 dark:text-white truncate">
+                {session?.user?.email?.split("@")[0] || "ব্যবহারকারী"}
+              </h2>
+              <p className="text-slate-600 dark:text-slate-400 text-sm flex items-center gap-2 min-w-0">
+                <Mail className="w-4 h-4 shrink-0" />
+                <span className="truncate">{session?.user?.email}</span>
+              </p>
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </CardContent>
+      </Card>
 
-        {/* Danger Zone */}
-        <Card className="border-red-100 overflow-hidden">
-          <CardHeader className="bg-red-50/50 pb-4">
-            <CardTitle className="text-red-700 flex items-center gap-2">
-              <Shield className="w-5 h-5" />
-              ডেঞ্জার জোন
-            </CardTitle>
-            <CardDescription className="text-red-600/80">
-              এই কাজগুলো অপরিবর্তনীয়, সাবধানে করুন
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="pt-6 space-y-4">
-            <div className="flex items-center justify-between p-4 border border-red-100 rounded-lg bg-white group hover:border-red-200 transition-colors">
-              <div className="space-y-0.5">
-                <p className="font-medium text-secondary-900 group-hover:text-red-700 transition-colors">
-                  লগ আউট করুন
-                </p>
-                <p className="text-sm text-secondary-500">
-                  বর্তমান সেশন থেকে বের হয়ে যান
+      <section className="space-y-3">
+        <div>
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+            অ্যাকাউন্টের কাজ
+          </h2>
+          <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+            সেশন শেষ করুন অথবা অ্যাকাউন্ট স্থায়ীভাবে মুছুন।
+          </p>
+        </div>
+        <div className="grid gap-3 md:grid-cols-2">
+          <Card className="rounded-2xl border-slate-200 dark:border-white/10 shadow-sm">
+            <CardContent className="p-5 flex flex-col items-start gap-4">
+              <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+                <LogOut className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="font-semibold text-slate-900 dark:text-white">
+                  লগ আউট
+                </h3>
+                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                  বর্তমান সেশন থেকে বের হয়ে যান।
                 </p>
               </div>
               <Button
                 variant="outline"
                 onClick={handleLogout}
-                className="hover:bg-red-50 hover:text-red-600 border-secondary-200"
+                className="mt-auto min-h-[44px] rounded-xl"
               >
                 <LogOut className="w-4 h-4 mr-2" />
-                লগ আউট
+                লগ আউট করুন
               </Button>
-            </div>
+            </CardContent>
+          </Card>
 
-            <div className="flex items-center justify-between p-4 border border-red-100 rounded-lg bg-white group hover:border-red-200 transition-colors">
-              <div className="space-y-0.5">
-                <p className="font-medium text-secondary-900 group-hover:text-red-700 transition-colors">
-                  অ্যাকাউন্ট ডিলিট করুন
-                </p>
-                <p className="text-sm text-secondary-500">
-                  আপনার সমস্ত ডেটা এবং লেনদেন মুছে ফেলা হবে
+          <Card className="rounded-2xl border-red-200 dark:border-red-900/60 shadow-sm">
+            <CardContent className="p-5 flex flex-col items-start gap-4">
+              <div className="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/40 flex items-center justify-center text-red-700 dark:text-red-400">
+                <Shield className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="font-semibold text-slate-900 dark:text-white">
+                  অ্যাকাউন্ট মুছুন
+                </h3>
+                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                  অ্যাকাউন্টের সঙ্গে সব লেনদেনও স্থায়ীভাবে মুছে যাবে।
                 </p>
               </div>
-
               <AlertDialog>
                 <AlertDialogTrigger asChild>
                   <Button
                     variant="destructive"
-                    className="bg-red-600 hover:bg-red-700"
+                    className="mt-auto min-h-[44px] rounded-xl bg-red-600 hover:bg-red-700"
                   >
                     <Trash2 className="w-4 h-4 mr-2" />
-                    ডিলিট অ্যাকাউন্ট
+                    অ্যাকাউন্ট মুছুন
                   </Button>
                 </AlertDialogTrigger>
                 <AlertDialogContent>
@@ -192,10 +192,10 @@ export default function SettingsPage() {
                   </AlertDialogFooter>
                 </AlertDialogContent>
               </AlertDialog>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
     </div>
   );
 }

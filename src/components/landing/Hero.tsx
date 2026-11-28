@@ -1,104 +1,57 @@
 "use client";
 
 import { m } from "@/lib/framer";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { DashboardPreview } from "./DashboardPreview";
 
 export function Hero() {
   return (
-    <section className="relative min-h-[120vh] flex flex-col items-center py-32 lg:pt-48 overflow-hidden bg-white">
-      {/* Aurora Background */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-primary-200/40 rounded-full blur-[120px] mix-blend-multiply animate-pulse" />
-        <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-purple-200/40 rounded-full blur-[120px] mix-blend-multiply animate-pulse delay-1000" />
-        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20" />
-      </div>
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        {/* Badge */}
+    <section className="border-b border-slate-200 bg-white">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:py-24">
         <m.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/50 border border-white/60 shadow-sm backdrop-blur-md mb-8 hover:bg-white/80 transition-colors cursor-default"
+          transition={{ duration: 0.35 }}
+          className="max-w-xl"
         >
-          <Sparkles className="w-4 h-4 text-amber-500 fill-amber-500" />
-          <span className="text-sm font-semibold bg-gradient-to-r from-secondary-900 to-secondary-600 bg-clip-text text-transparent">
-            নতুন প্রজন্মের জন্য তৈরি
-          </span>
+          <p className="mb-4 text-sm font-semibold text-emerald-700">
+            পাওনা ও জমার হিসাব, গ্রাহকভিত্তিক
+          </p>
+          <h1 className="text-4xl font-semibold leading-tight tracking-tight text-slate-950 sm:text-5xl">
+            প্রতিদিনের বাকি, <span className="text-emerald-700">এক খাতায়।</span>
+          </h1>
+          <p className="mt-5 max-w-lg text-base leading-7 text-slate-600 sm:text-lg">
+            গ্রাহকের লেনদেন লিখুন, পাওনা আর জমার অবস্থা দেখুন, আর আজকের হিসাব
+            দ্রুত বুঝে নিন।
+          </p>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/login"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 text-base font-semibold text-white transition-colors hover:bg-emerald-700"
+            >
+              খাতা শুরু করুন
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <a
+              href="#features"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-300 px-5 text-base font-medium text-slate-800 transition-colors hover:bg-slate-50"
+            >
+              ফিচার দেখুন
+              <ArrowDown className="h-4 w-4" />
+            </a>
+          </div>
         </m.div>
 
-        {/* Headline */}
-        <m.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: 0.8,
-            delay: 0.1,
-            ease: [0.2, 0.65, 0.3, 0.9],
-          }}
-          className="text-5xl md:text-7xl font-bold tracking-tighter text-secondary-900 mb-8 leading-[1.1]"
-        >
-          ব্যক্তিগত বা ব্যবসায়িক <br />
-          <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary-600 via-purple-600 to-primary-600 animate-gradient bg-300%">
-            সব হিসাব এক সাথেই
-          </span>
-        </m.h1>
-
-        {/* Subtext */}
-        <m.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-          className="mx-auto max-w-2xl text-xl text-secondary-500 mb-10 leading-relaxed"
-        >
-          বন্ধু-বান্ধব, মেস মেম্বার কিংবা ব্যবসার কাস্টমার - সবার সাথে লেনদেনের
-          হিসাব রাখুন এখন এক অ্যাপেই। খাতা-কলমের ঝামেলা এড়িয়ে হোন স্মার্ট।
-        </m.p>
-
-        {/* Buttons */}
-        <m.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-20"
-        >
-          <Link
-            href="/login"
-            className="group relative px-8 py-4 bg-secondary-900 text-white rounded-full font-semibold text-lg shadow-2xl hover:shadow-primary-500/25 hover:scale-105 transition-all duration-300 overflow-hidden"
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-primary-600 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            <span className="relative flex items-center gap-2">
-              শুরু করুন ফ্রিতে
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+        <div className="min-w-0">
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <p className="text-sm font-semibold text-slate-800">খাতার নমুনা</p>
+            <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-600">
+              ডেমো তথ্য
             </span>
-          </Link>
-          <button
-            onClick={() => {
-              const element = document.getElementById("features");
-              element?.scrollIntoView({ behavior: "smooth" });
-            }}
-            className="px-8 py-4 bg-white/50 text-secondary-700 rounded-full font-semibold text-lg border border-white/60 shadow-lg hover:shadow-xl hover:bg-white hover:scale-105 transition-all duration-300"
-          >
-            ফিচার দেখুন
-          </button>
-        </m.div>
-
-        {/* Dashboard Preview Container */}
-        <div className="relative w-full max-w-6xl mx-auto mt-20">
-          <div className="absolute inset-x-0 -top-20 h-[500px] bg-gradient-to-b from-primary-200/10 to-transparent blur-3xl -z-10" />
-
-          <div className="relative rounded-[2rem] border border-slate-200/60 bg-white p-2 md:p-3 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.1)] group">
-            <div className="absolute inset-0 rounded-[2rem] bg-gradient-to-br from-white to-slate-50 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
-
-            {/* The Actual Dashboard Preview */}
-            <div className="rounded-xl md:rounded-2xl overflow-hidden border border-slate-200 shadow-inner bg-white relative z-10">
-              <DashboardPreview />
-            </div>
-
-            {/* Reflections/Glows */}
-            <div className="absolute -inset-1 rounded-[2.1rem] bg-gradient-to-br from-primary-500/10 to-purple-500/10 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 -z-10" />
+          </div>
+          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <DashboardPreview />
           </div>
         </div>
       </div>

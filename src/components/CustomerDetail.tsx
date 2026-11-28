@@ -1,6 +1,7 @@
 import React from "react";
-import { Transaction } from "@/types";
+import type { Transaction } from "@/types";
 import { formatDate, formatCurrency, formatDateTime } from "@/lib/utils";
+import type { DailyCreditSummary } from "@/lib/dailyCreditSummary";
 import {
   ArrowLeft,
   Trash2,
@@ -42,6 +43,7 @@ interface CustomerDetailProps {
       balanceAtJoma: number;
     } | null;
   } | null;
+  todayCreditSummary: DailyCreditSummary;
   runningBalances?: Record<string, number>;
   onBack: () => void;
   onDeleteAll: () => void;
@@ -75,6 +77,7 @@ interface CustomerDetailProps {
 export const CustomerDetail = ({
   customer,
   totals,
+  todayCreditSummary,
   runningBalances,
   onBack,
   onDeleteAll,
@@ -185,27 +188,19 @@ export const CustomerDetail = ({
       initial="initial"
       animate="animate"
       exit="exit"
-      className="min-h-screen pb-20 bg-slate-50 dark:bg-slate-950 relative overflow-hidden"
+      className="min-h-full pb-20 relative"
     >
-      {/* Ambient backgrounds */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div
-          className={`absolute top-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full blur-[120px] transition-colors duration-1000 ${totals.totalBaki >= 0 ? "bg-emerald-500/10" : "bg-indigo-500/10"}`}
-        />
-        <div className="absolute bottom-[10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-primary-500/5 blur-[120px]" />
-      </div>
-
       {/* Main Page Content */}
       <div className="relative z-10 w-full">
         {/* Header */}
-        <header className="sticky top-0 z-40 bg-white/60 dark:bg-slate-900/60 backdrop-blur-2xl border-b border-white/20 dark:border-white/5 py-4 px-4 sm:px-6 mb-8">
-          <div className="max-w-4xl mx-auto flex items-center justify-between">
+        <header className="sticky top-0 z-40 bg-white/95 dark:bg-slate-950/95 backdrop-blur border-b border-slate-200 dark:border-white/10 py-3 px-4 sm:px-6 mb-5">
+          <div className="max-w-5xl mx-auto flex items-center justify-between">
             <div className="flex items-center gap-4">
               <m.button
                 whileHover={{ scale: 1.1, x: -2 }}
                 whileTap={{ scale: 0.9 }}
                 onClick={onBack}
-                className="w-10 h-10 rounded-xl bg-white dark:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 border border-slate-200/50 dark:border-white/5 shadow-sm hover:text-primary-500 transition-colors"
+                className="min-w-[44px] min-h-[44px] rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-primary-600 transition-colors"
                 aria-label="পেছনে যান"
               >
                 <ChevronLeft className="w-6 h-6" />
@@ -229,7 +224,7 @@ export const CustomerDetail = ({
                 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={onDeleteAll}
-                className="p-2.5 text-slate-400 hover:text-red-500 rounded-xl transition-all"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-500 hover:text-red-600 rounded-xl transition-colors"
                 aria-label="সব মুছুন"
               >
                 <Trash2 className="w-5 h-5" />
@@ -241,29 +236,25 @@ export const CustomerDetail = ({
         {/* Hero Section & Bento Stats */}
         <m.div
           variants={itemVariants}
-          className="max-w-4xl mx-auto px-4 sm:px-6"
+          className="max-w-5xl mx-auto px-4 sm:px-6"
         >
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
             {/* Primary Balance Card */}
             <m.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="md:col-span-8 bg-white/95 dark:bg-slate-900/50 backdrop-blur-2xl rounded-[2.5rem] p-8 md:p-12 border border-white/20 dark:border-white/5 shadow-2xl shadow-slate-200/50 dark:shadow-none relative overflow-hidden group"
+              className="md:col-span-8 bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-7 border border-slate-200 dark:border-white/10 shadow-sm relative overflow-hidden"
             >
-              <div
-                className={`absolute top-0 right-0 w-64 h-64 rounded-full blur-3xl -mr-20 -mt-20 group-hover:scale-110 transition-transform duration-1000 pointer-events-none ${totals.totalBaki >= 0 ? "bg-emerald-500/10" : "bg-indigo-500/10"}`}
-              />
-
               <div className="relative z-10">
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400 mb-6">
+                <p className="text-sm font-medium text-slate-600 dark:text-slate-400 mb-4">
                   {totals.totalBaki >= 0
                     ? "বর্তমান মোট বাকি"
                     : "অগ্রিম আছে (ফেরতযোগ্য)"}
                 </p>
                 <div className="flex flex-col">
-                  <div className="flex items-center gap-8 mb-4">
+                  <div className="flex items-center gap-4 mb-4">
                     <span
-                      className={`text-6xl md:text-7xl font-black font-mono tracking-tighter tabular-nums drop-shadow-sm ${totals.totalBaki >= 0 ? "text-emerald-600 dark:text-emerald-400" : "text-indigo-600 dark:text-indigo-400"}`}
+                      className={`text-4xl sm:text-5xl md:text-6xl font-semibold font-mono tracking-tight tabular-nums ${totals.totalBaki >= 0 ? "text-emerald-700 dark:text-emerald-400" : "text-indigo-700 dark:text-indigo-400"}`}
                     >
                       {formatCurrency(Math.abs(totals.totalBaki))}
                     </span>
@@ -271,7 +262,7 @@ export const CustomerDetail = ({
                         whileHover={{ scale: 1.1, rotate: 90 }}
                         whileTap={{ scale: 0.9 }}
                         onClick={() => setShowAddForm(true)}
-                        className={`w-12 h-12 md:w-14 md:h-14 rounded-2xl flex items-center justify-center text-white shadow-xl transition-all ${totals.totalBaki >= 0 ? "bg-emerald-500 shadow-emerald-500/30 hover:bg-emerald-600" : "bg-indigo-600 shadow-indigo-600/30 hover:bg-indigo-700"}`}
+                        className={`min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center text-white transition-colors ${totals.totalBaki >= 0 ? "bg-emerald-700 hover:bg-emerald-800" : "bg-indigo-700 hover:bg-indigo-800"}`}
                         aria-label="নতুন লেনদেন"
                       >
                       <Plus className="w-8 h-8" />
@@ -279,12 +270,12 @@ export const CustomerDetail = ({
                   </div>
                   <div className="flex items-center gap-3">
                     {totals.totalBaki >= 0 ? (
-                      <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-black uppercase tracking-widest ring-1 ring-emerald-500/20">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 text-sm font-medium ring-1 ring-emerald-500/20">
                         <TrendingUp className="w-4 h-4" />
                         পাওনা
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs font-black uppercase tracking-widest ring-1 ring-indigo-500/20">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/40 text-indigo-800 dark:text-indigo-300 text-sm font-medium ring-1 ring-indigo-500/20">
                         <TrendingDown className="w-4 h-4" />
                         জমা
                       </span>
@@ -295,17 +286,17 @@ export const CustomerDetail = ({
             </m.div>
 
             {/* Secondary Stats Column */}
-            <div className="md:col-span-4 grid grid-cols-2 md:grid-cols-1 gap-4">
+            <div className="md:col-span-4 grid grid-cols-2 md:grid-cols-1 gap-3">
               <m.div
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.1 }}
-                className="bg-white/80 dark:bg-slate-900/40 backdrop-blur-xl rounded-[2rem] p-6 border border-white/20 dark:border-white/5 shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group"
+                className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-white/10 shadow-sm flex flex-col justify-between"
               >
-                <p className="text-[10px] font-black uppercase tracking-wider text-slate-500 group-hover:text-primary-500 transition-colors">
+                <p className="text-xs font-medium text-slate-600 dark:text-slate-400">
                   মোট লেনদেন
                 </p>
-                <p className="text-4xl font-black text-slate-900 dark:text-white font-mono">
+                <p className="text-2xl font-semibold text-slate-900 dark:text-white font-mono">
                   {customer.transactions.length}
                 </p>
               </m.div>
@@ -314,12 +305,12 @@ export const CustomerDetail = ({
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.2 }}
-                className="bg-white/80 dark:bg-slate-900/40 backdrop-blur-xl rounded-[2rem] p-6 border border-white/20 dark:border-white/5 shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group"
+                className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-white/10 shadow-sm flex flex-col justify-between"
               >
-                <p className="text-[10px] font-black uppercase tracking-wider text-slate-500 group-hover:text-emerald-500 transition-colors">
+                <p className="text-xs font-medium text-slate-600 dark:text-slate-400">
                   পরিশোধিত
                 </p>
-                <p className="text-4xl font-black text-slate-900 dark:text-white font-mono">
+                <p className="text-2xl font-semibold text-slate-900 dark:text-white font-mono">
                   {totals.paidCount}
                 </p>
               </m.div>
@@ -327,28 +318,61 @@ export const CustomerDetail = ({
           </div>
         </m.div>
 
+        <m.section
+          variants={itemVariants}
+          aria-label="আজকের পাওনা লেনদেন"
+          className="max-w-5xl mx-auto px-4 sm:px-6 mt-4"
+        >
+          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 dark:border-emerald-900/60 dark:bg-emerald-950/20 p-4 sm:p-5">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+                  আজকের পাওনা
+                </h2>
+                <p className="text-sm text-slate-600 dark:text-slate-400">
+                  পরিশোধিত লেনদেনসহ
+                </p>
+              </div>
+              <div className="flex gap-6 mt-3 sm:mt-0">
+                <div>
+                  <p className="text-sm text-slate-600 dark:text-slate-400">লেনদেন</p>
+                  <p className="text-lg font-semibold text-emerald-800 dark:text-emerald-300">
+                    {new Intl.NumberFormat("bn-BD").format(todayCreditSummary.count)} বার
+                  </p>
+                </div>
+                <div>
+                  <p className="text-sm text-slate-600 dark:text-slate-400">মোট</p>
+                  <p className="text-lg font-semibold tabular-nums text-emerald-800 dark:text-emerald-300">
+                    {formatCurrency(todayCreditSummary.total)}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </m.section>
+
         {/* Since last joma summary */}
         {totals.sinceLastPayment && totals.sinceLastPayment.count > 0 && (
           <m.div
             variants={itemVariants}
-            className="max-w-4xl mx-auto px-4 sm:px-6 mt-6"
+            className="max-w-5xl mx-auto px-4 sm:px-6 mt-4"
           >
-            <div className="bg-emerald-50/80 dark:bg-emerald-950/20 backdrop-blur-xl rounded-[2rem] p-6 border border-emerald-500/20 shadow-xl flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
+            <div className="bg-emerald-50/70 dark:bg-emerald-950/20 rounded-2xl p-4 sm:p-5 border border-emerald-200 dark:border-emerald-900/60 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
               <div>
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-2">
+                <p className="text-sm font-medium text-emerald-800 dark:text-emerald-300 mb-1">
                   শেষ জমার পর নতুন বাকি ({totals.sinceLastPayment.count}টি বিল)
                 </p>
-                <p className="text-4xl font-black font-mono tracking-tighter tabular-nums text-emerald-700 dark:text-emerald-300">
+                <p className="text-2xl font-semibold font-mono tabular-nums text-emerald-800 dark:text-emerald-300">
                   {formatCurrency(Math.abs(totals.sinceLastPayment.amount))}
                 </p>
-                <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 mt-2">
+                <p                 className="text-xs text-slate-600 dark:text-slate-400 mt-2">
                   শেষ জমা: {formatCurrency(Math.abs(totals.sinceLastPayment.lastJomaAmount))} (
                   {formatDateTime(totals.sinceLastPayment.lastJomaDate)}) • জমার
                   সময় বাকি ছিল:{" "}
                   {formatCurrency(Math.abs(totals.sinceLastPayment.balanceAtJoma))}
                 </p>
               </div>
-              <div className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 bg-white/70 dark:bg-slate-900/50 px-4 py-3 rounded-2xl border border-emerald-500/10 text-center">
+              <div className="text-sm font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 px-4 py-3 rounded-xl border border-emerald-200 dark:border-emerald-900/60 text-center">
                 বর্তমান মোট: {formatCurrency(Math.abs(totals.totalBaki))}
               </div>
             </div>
@@ -358,14 +382,14 @@ export const CustomerDetail = ({
         {/* Transaction Lists */}
         <m.div
           variants={itemVariants}
-          className="max-w-4xl mx-auto px-4 sm:px-6 mt-12 mb-20 space-y-12"
+          className="max-w-5xl mx-auto px-4 sm:px-6 mt-8 mb-16 space-y-8"
         >
           {/* Ongoing Transactions */}
           <section>
-            <div className="flex items-center justify-between mb-6 px-2">
+            <div className="flex items-center justify-between mb-4 px-1">
               <div className="flex items-center gap-3">
-                <div className="w-2 h-2 rounded-full bg-orange-500 animate-pulse shadow-[0_0_10px_rgba(249,115,22,0.5)]" />
-                <h3 className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-widest">
+                <div className="w-2 h-2 rounded-full bg-amber-500" />
+                <h3 className="text-base font-semibold text-slate-900 dark:text-white">
                   চলমান লেনদেন ({allUnpaid.length})
                 </h3>
               </div>
@@ -373,13 +397,13 @@ export const CustomerDetail = ({
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={onToggleAllPaid}
-                className="px-4 py-2 rounded-xl bg-primary-500/10 hover:bg-primary-500 text-primary-500 hover:text-white transition-all duration-300 text-[10px] font-black uppercase tracking-widest border border-primary-500/20"
+                className="min-h-[44px] px-3 rounded-xl bg-white dark:bg-slate-900 hover:bg-primary-50 dark:hover:bg-slate-800 text-primary-700 dark:text-primary-300 transition-colors text-sm font-medium border border-slate-200 dark:border-white/10"
               >
                 সব পরিশোধ করুন
               </m.button>
             </div>
 
-            <div className="space-y-4">
+            <div className="space-y-3">
               <AnimatePresence mode="popLayout">
                 {allUnpaid.map((transaction, index) => {
                   // Checkpoint mode: collapse pre-joma bills behind one toggle.
@@ -397,7 +421,7 @@ export const CustomerDetail = ({
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         onClick={() => setShowOlder(true)}
-                        className="w-full bg-white/80 dark:bg-slate-900/40 backdrop-blur-xl rounded-[2rem] p-5 border border-dashed border-slate-300 dark:border-white/10 text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-primary-500 hover:border-primary-500/50 transition-all flex items-center justify-center gap-2"
+                        className="w-full min-h-[48px] bg-white dark:bg-slate-900 rounded-2xl p-4 border border-dashed border-slate-300 dark:border-white/10 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary-600 hover:border-primary-500/50 transition-colors flex items-center justify-center gap-2"
                       >
                         <ChevronDown className="w-4 h-4" />
                         আগের {olderBills.length}টি লেনদেন দেখুন
@@ -413,7 +437,7 @@ export const CustomerDetail = ({
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         onClick={() => setVisibleCount((c) => c + 20)}
-                        className="w-full bg-white/80 dark:bg-slate-900/40 backdrop-blur-xl rounded-[2rem] p-5 border border-dashed border-slate-300 dark:border-white/10 text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-primary-500 hover:border-primary-500/50 transition-all flex items-center justify-center gap-2"
+                        className="w-full min-h-[48px] bg-white dark:bg-slate-900 rounded-2xl p-4 border border-dashed border-slate-300 dark:border-white/10 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary-600 hover:border-primary-500/50 transition-colors flex items-center justify-center gap-2"
                       >
                         <ChevronDown className="w-4 h-4" />
                         আরও {remainingFallback}টি দেখুন
@@ -433,7 +457,7 @@ export const CustomerDetail = ({
                       damping: 20,
                       stiffness: 300,
                     }}
-                    className="group relative bg-white/90 dark:bg-slate-900/40 backdrop-blur-xl rounded-[2rem] p-4 sm:p-5 border border-slate-200/60 dark:border-white/5 flex items-center justify-between gap-3 sm:gap-6 shadow-sm hover:shadow-xl hover:shadow-slate-200/50 dark:hover:shadow-none transition-all duration-500"
+                    className="group relative bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-white/10 flex items-center justify-between gap-3 sm:gap-5 shadow-sm hover:shadow-md transition-shadow"
                   >
                     {editingId === transaction.id ? (
                       <m.div
@@ -566,36 +590,36 @@ export const CustomerDetail = ({
                           <m.button
                             whileTap={{ scale: 0.8 }}
                             onClick={() => onTogglePaid(transaction.id)}
-                            className={`w-14 h-14 shrink-0 rounded-[1.25rem] flex items-center justify-center transition-all duration-500 shadow-sm ${
+                            className={`min-w-[48px] min-h-[48px] shrink-0 rounded-xl flex items-center justify-center transition-colors ${
                               transaction.amount >= 0
                                 ? "bg-emerald-50 text-emerald-600 ring-2 ring-emerald-100 hover:bg-emerald-500 hover:text-white"
                                 : "bg-rose-50 text-rose-600 ring-2 ring-rose-100 hover:bg-rose-500 hover:text-white"
                             }`}
                             aria-label="পরিশোধ হিসেবে চিহ্নিত করুন"
                           >
-                            <Square className="w-7 h-7" />
+                            <Square className="w-5 h-5" />
                           </m.button>
 
                           <div className="flex min-w-0 flex-col gap-1">
                             <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1">
                               <span
-                                className={`text-2xl sm:text-3xl font-black font-mono tracking-tighter tabular-nums break-all ${transaction.amount >= 0 ? "text-emerald-600" : "text-indigo-600"}`}
+                                className={`text-xl sm:text-2xl font-semibold font-mono tracking-tight tabular-nums break-all ${transaction.amount >= 0 ? "text-emerald-700 dark:text-emerald-400" : "text-indigo-700 dark:text-indigo-400"}`}
                               >
                                 {formatCurrency(Math.abs(transaction.amount))}
                               </span>
                               <span
-                                className={`text-[9px] font-black uppercase tracking-[0.15em] px-2.5 py-1 rounded-lg ${transaction.amount >= 0 ? "bg-emerald-100/50 text-emerald-700" : "bg-indigo-100/50 text-indigo-700"}`}
+                                className={`text-xs font-medium px-2 py-1 rounded-full ${transaction.amount >= 0 ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300" : "bg-indigo-50 text-indigo-800 dark:bg-indigo-950/40 dark:text-indigo-300"}`}
                               >
                                 {transaction.amount >= 0 ? "পাওনা" : "জমা"}
                               </span>
                               {isLastJoma(transaction) && (
-                                <span className="text-[9px] font-black uppercase tracking-[0.15em] px-2.5 py-1 rounded-lg bg-indigo-600 text-white">
+                                <span className="text-xs font-medium px-2 py-1 rounded-full bg-indigo-700 text-white">
                                   শেষ জমা
                                 </span>
                               )}
                             </div>
-                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] font-bold text-slate-400">
-                              <span className="flex items-center gap-1.5 border-r border-slate-200 dark:border-white/10 pr-4">
+                            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+                              <span className="flex items-center gap-1.5">
                                 <Clock className="w-3.5 h-3.5" />
                                 {formatDateTime(transaction.date)}
                               </span>
@@ -672,31 +696,31 @@ export const CustomerDetail = ({
           {/* Resolved Transactions */}
           {allPaid.length > 0 && (
             <section>
-              <div className="flex items-center justify-between mb-6 px-2 opacity-60 hover:opacity-100 transition-opacity">
+              <div className="flex items-center justify-between mb-4 px-1">
                 <div className="flex items-center gap-3">
                   <div className="w-2 h-2 rounded-full bg-slate-400" />
-                  <h3 className="text-sm font-black text-slate-400 uppercase tracking-widest">
+                  <h3 className="text-base font-semibold text-slate-700 dark:text-slate-300">
                     নিষ্পন্ন লেনদেন ({allPaid.length})
                   </h3>
                 </div>
                 <button
                   onClick={onDeleteAllPaid}
-                  className="text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-red-500 transition-colors"
+                  className="min-h-[44px] px-3 text-sm font-medium text-slate-500 hover:text-red-600 transition-colors"
                 >
                   সব মুছুন
                 </button>
               </div>
 
-              <div className="space-y-3 opacity-60 hover:opacity-100 transition-opacity duration-500">
+              <div className="space-y-3">
                 {allPaid.map((transaction) => (
                   <div
                     key={transaction.id}
-                    className="bg-slate-100/40 dark:bg-slate-900/40 rounded-[1.5rem] p-4 border border-slate-200/50 dark:border-white/5 flex items-center justify-between gap-4 grayscale hover:grayscale-0 transition-all duration-500"
+                    className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-white/10 flex items-center justify-between gap-4"
                   >
                     <div className="flex items-center gap-4">
                       <button
                         onClick={() => onTogglePaid(transaction.id)}
-                        className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-emerald-500 text-white"
+                        className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-emerald-700 text-white"
                         aria-label="পরিশোধ বাতিল করুন"
                       >
                         <CheckCircle2 className="w-6 h-6" />
@@ -748,7 +772,7 @@ export const CustomerDetail = ({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 100 }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-t-[2.5rem] sm:rounded-3xl p-5 sm:p-6 pb-24 sm:pb-6 border-t sm:border border-white/20 dark:border-white/5 shadow-2xl relative overflow-visible z-10"
+              className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-t-2xl sm:rounded-2xl p-5 sm:p-6 pb-24 sm:pb-6 border-t sm:border border-slate-200 dark:border-white/10 shadow-2xl relative overflow-visible z-10"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between mb-5">
