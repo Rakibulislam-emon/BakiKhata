@@ -69,7 +69,7 @@ export function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
           />
 
           <aside
-            className="absolute bottom-0 left-0 top-0 z-10 flex h-dvh w-[min(18rem,calc(100vw-2rem))] flex-col border-r border-slate-200 bg-white shadow-xl shadow-slate-900/10"
+            className="absolute bottom-0 left-0 top-0 z-10 flex h-dvh w-[min(18rem,calc(100vw-2rem))] flex-col border-r border-border bg-card shadow-xl shadow-slate-900/10"
           >
             <header className="flex items-center justify-between px-5 pb-6 pt-6">
               <Link
@@ -87,11 +87,11 @@ export function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
                 <span className="min-w-0">
                   <span
                     id="mobile-sidebar-title"
-                    className="block text-base font-bold leading-6 text-slate-900"
+                    className="block text-base font-bold leading-6 text-foreground"
                   >
                     বাকি খাতা
                   </span>
-                  <span className="block text-xs leading-5 text-slate-500">
+                  <span className="block text-xs leading-5 text-muted-foreground">
                     গ্রাহক হিসাব ব্যবস্থাপনা
                   </span>
                 </span>
@@ -100,7 +100,7 @@ export function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
                 ref={closeButtonRef}
                 type="button"
                 onClick={onClose}
-                className="ml-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                className="ml-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                 aria-label="মেনু বন্ধ করুন"
               >
                 <X aria-hidden="true" className="h-5 w-5" />
@@ -108,7 +108,7 @@ export function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
             </header>
 
             <div className="px-6 pb-2">
-              <p className="text-[11px] font-semibold tracking-wide text-slate-400">
+              <p className="text-[11px] font-semibold tracking-wide text-muted-foreground">
                 মেনু
               </p>
             </div>
@@ -117,15 +117,15 @@ export function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
               onNavigate={onClose}
             />
 
-            <div className="mt-auto border-t border-slate-100 p-4">
+            <div className="mt-auto border-t border-border p-4">
               <button
                 onClick={async () => {
                   onClose();
                   await logout();
                 }}
-                className="group flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-rose-50 hover:text-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2"
+                className="group flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-rose-50 hover:text-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2"
               >
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 transition-colors group-hover:text-rose-600">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors group-hover:text-rose-600">
                   <LogOut
                     aria-hidden="true"
                     className="h-5 w-5"

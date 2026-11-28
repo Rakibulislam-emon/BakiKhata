@@ -10,6 +10,7 @@ import {
   BookOpen,
 } from "lucide-react";
 import Link from "next/link";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 const getBengaliErrorMessage = (error: string) => {
   const err = error.toLowerCase();
@@ -74,7 +75,10 @@ export const Auth = () => {
   };
 
   return (
-    <main className="min-h-screen bg-white dark:bg-slate-950 lg:grid lg:grid-cols-2">
+    <main className="relative min-h-screen bg-background lg:grid lg:grid-cols-2">
+      <div className="absolute right-4 top-4 z-10">
+        <ThemeToggle />
+      </div>
       <section className="hidden lg:flex flex-col justify-between bg-slate-950 px-12 py-10 text-white xl:px-20">
         <Link href="/" className="inline-flex items-center gap-3 w-fit">
           <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500 text-white">

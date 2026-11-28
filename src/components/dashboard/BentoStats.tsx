@@ -27,32 +27,35 @@ export function BentoStats({
       aria-label="ব্যবসার হিসাবের সারাংশ"
       className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-12"
     >
-      <div className="col-span-2 flex min-h-[220px] flex-col justify-between rounded-2xl bg-slate-950 p-5 text-white sm:p-6 xl:col-span-6">
+      <div className="col-span-2 flex min-h-[220px] flex-col justify-between rounded-2xl border border-border border-l-4 border-l-emerald-600 bg-card p-5 text-foreground dark:border-white/10 dark:border-l-emerald-500 dark:bg-slate-950 dark:text-white sm:p-6 xl:col-span-6">
         <div>
-          <div className="flex items-center gap-3 text-slate-300">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10">
-              <Wallet aria-hidden="true" className="h-5 w-5 text-primary-400" />
+          <div className="flex items-center gap-3 text-muted-foreground dark:text-slate-300">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 dark:bg-white/10 dark:text-primary-400">
+              <Wallet
+                aria-hidden="true"
+                className="h-5 w-5 text-emerald-700 dark:text-primary-400"
+              />
             </span>
             <span className="text-sm font-medium">নিট বাকি</span>
           </div>
           <p className="mt-4 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
             {formatCurrency(netBalance)}
           </p>
-          <p className="mt-2 text-sm text-slate-400">
+          <p className="mt-2 text-sm text-muted-foreground dark:text-slate-400">
             মোট পাওনা থেকে মোট জমা বাদে
           </p>
         </div>
 
-        <div className="mt-6 grid grid-cols-2 gap-3">
-          <div className="rounded-xl border border-white/10 bg-white/5 px-3 py-3 sm:px-4">
-            <p className="text-xs text-slate-400">মোট পাওনা</p>
-            <p className="mt-1 whitespace-nowrap text-base font-semibold text-emerald-300 sm:text-lg">
+        <div className="mt-6 grid grid-cols-2 gap-3 border-t border-border pt-4 dark:border-white/10">
+          <div>
+            <p className="text-xs text-muted-foreground dark:text-slate-400">মোট পাওনা</p>
+            <p className="mt-1 whitespace-nowrap text-base font-semibold text-emerald-700 dark:text-emerald-300 sm:text-lg">
               {formatCurrency(totalBaki)}
             </p>
           </div>
-          <div className="rounded-xl border border-white/10 bg-white/5 px-3 py-3 sm:px-4">
-            <p className="text-xs text-slate-400">মোট জমা</p>
-            <p className="mt-1 whitespace-nowrap text-base font-semibold text-indigo-300 sm:text-lg">
+          <div className="border-l border-border pl-3 dark:border-white/10 sm:pl-4">
+            <p className="text-xs text-muted-foreground dark:text-slate-400">মোট জমা</p>
+            <p className="mt-1 whitespace-nowrap text-base font-semibold text-indigo-700 dark:text-indigo-300 sm:text-lg">
               {formatCurrency(Math.abs(totalDena))}
             </p>
           </div>

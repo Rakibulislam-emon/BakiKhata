@@ -48,7 +48,7 @@ export function BottomNav() {
   ];
 
   return (
-    <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/60 dark:bg-slate-950/60 backdrop-blur-2xl border-t border-white/20 dark:border-white/5 pb-safe ring-1 ring-black/5 dark:ring-white/5">
+    <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-2xl border-t border-border pb-safe ring-1 ring-black/5 dark:ring-white/5">
       <nav className="flex justify-around items-center h-16 relative">
         {navItems.map((item, index) => {
           if (item.type === "fab") {

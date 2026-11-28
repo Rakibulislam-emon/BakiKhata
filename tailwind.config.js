@@ -14,7 +14,7 @@ module.exports = {
       },
       colors: {
         background: "hsl(var(--background))",
-        surface: "#ffffff",
+        surface: "hsl(var(--card))",
         primary: {
           50: "#ecfdf5",
           100: "#d1fae5",

@@ -36,8 +36,8 @@ export function DashboardNavigation({
             aria-current={isActive ? "page" : undefined}
             className={`group relative flex min-h-11 items-center gap-3 rounded-xl px-3 py-1.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 ${
               isActive
-                ? "bg-primary-50 text-primary-800"
-                : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                ? "bg-primary-50 text-primary-800 dark:bg-primary-900/30 dark:text-primary-300"
+                : "text-muted-foreground hover:bg-accent hover:text-foreground"
             }`}
           >
             {isActive && (
@@ -49,8 +49,8 @@ export function DashboardNavigation({
             <span
               className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
                 isActive
-                  ? "bg-primary-100 text-primary-700"
-                  : "text-slate-400 group-hover:text-slate-700"
+                  ? "bg-primary-100 text-primary-700 dark:bg-primary-900/50 dark:text-primary-300"
+                  : "text-muted-foreground group-hover:text-foreground"
               }`}
             >
               <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.8} />
