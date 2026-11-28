@@ -22,6 +22,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 interface HeaderProps {
   onMenuClick: () => void;
@@ -73,7 +74,7 @@ export function Header({ onMenuClick }: HeaderProps) {
 
   const userInitial = session?.user.email?.[0].toUpperCase() || "U";
   const bgClass = scrolled
-    ? "bg-white/80 backdrop-blur-xl border-white/40 shadow-sm"
+    ? "bg-background/95 backdrop-blur-xl border-border shadow-sm"
     : "bg-transparent border-transparent";
 
   return (
@@ -104,7 +105,8 @@ export function Header({ onMenuClick }: HeaderProps) {
         </div>
       </div>
 
-      <div className="flex items-center gap-3 md:gap-6">
+      <div className="flex items-center gap-2 md:gap-4">
+        <ThemeToggle />
         {/* Add Transaction Button (Desktop) */}
         <m.button
           whileHover={{ scale: 1.05 }}
@@ -126,10 +128,10 @@ export function Header({ onMenuClick }: HeaderProps) {
               aria-label="ব্যবহারকারী মেনু"
               aria-haspopup="true"
             >
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center text-white font-bold shadow-lg shadow-primary-500/20 ring-2 ring-white hover:ring-primary-100 transition-all">
+              <div className="w-10 h-10 rounded-full bg-primary-700 flex items-center justify-center text-white font-bold ring-2 ring-background hover:ring-primary-100 transition-all">
                 {userInitial}
               </div>
-              <div className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-white rounded-full" />
+              <div className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-background rounded-full" />
             </m.button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-56 p-2 glass-card">

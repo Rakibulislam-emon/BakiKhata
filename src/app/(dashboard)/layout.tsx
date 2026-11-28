@@ -43,11 +43,6 @@ function DashboardShell({
     >
       <TransactionsProvider>
         <div className="min-h-screen bg-background relative overflow-x-hidden font-sans">
-          <div className="fixed inset-0 z-0 pointer-events-none">
-            <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-primary-400/5 rounded-full blur-[120px]" />
-            <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] bg-secondary-400/5 rounded-full blur-[120px]" />
-          </div>
-
           <Sidebar />
           <MobileSidebar
             isOpen={mobileMenuOpen}

@@ -29,7 +29,7 @@ export const LoadingSpinner = () => {
 
 export const FullPageLoader = () => {
   return (
-    <div className="fixed inset-0 bg-white/90 backdrop-blur-md z-50 flex items-center justify-center">
+    <div className="fixed inset-0 bg-background/95 backdrop-blur-md z-50 flex items-center justify-center">
       <div className="flex flex-col items-center gap-6">
         <div className="relative">
           <div className="w-16 h-16 rounded-2xl bg-primary-50 flex items-center justify-center animate-pulse">
