@@ -40,6 +40,10 @@ export const CustomerList = ({
   const [sortBy, setSortBy] = useState<SortOption>("recent");
   const [isSortOpen, setIsSortOpen] = useState(false);
   const sortRef = useRef<HTMLDivElement>(null);
+  const pageStorageKey = baseHref ? `customer-list-page-${baseHref}` : null;
+  const [hasRestoredPage, setHasRestoredPage] = useState(!pageStorageKey);
+  const previousFilters = useRef({ searchTerm, filterStatus, sortBy });
+  const filtersChangedSinceRender = useRef(false);
 
   // Close dropdowns when clicking outside
   useEffect(() => {
@@ -111,12 +115,53 @@ export const CustomerList = ({
   const ITEMS_PER_PAGE = 10;
 
   useEffect(() => {
+    if (!pageStorageKey) return;
+
+    const savedPage = Number(sessionStorage.getItem(pageStorageKey));
+    if (Number.isInteger(savedPage) && savedPage > 0) {
+      setCurrentPage(savedPage);
+    }
+    setHasRestoredPage(true);
+  }, [pageStorageKey]);
+
+  useEffect(() => {
+    const filtersChanged =
+      previousFilters.current.searchTerm !== searchTerm ||
+      previousFilters.current.filterStatus !== filterStatus ||
+      previousFilters.current.sortBy !== sortBy;
+    previousFilters.current = { searchTerm, filterStatus, sortBy };
+
+    if (!filtersChanged) return;
+    filtersChangedSinceRender.current = true;
     setCurrentPage(1);
-  }, [searchTerm, filterStatus, sortBy]);
+    if (pageStorageKey) sessionStorage.setItem(pageStorageKey, "1");
+  }, [searchTerm, filterStatus, sortBy, pageStorageKey]);
 
   const totalPages = Math.ceil(
     filteredAndSortedCustomers.length / ITEMS_PER_PAGE,
   );
+
+  useEffect(() => {
+    if (filtersChangedSinceRender.current) {
+      filtersChangedSinceRender.current = false;
+      return;
+    }
+
+    if (!hasRestoredPage || totalPages === 0 || currentPage <= totalPages) {
+      return;
+    }
+
+    setCurrentPage(totalPages);
+    if (pageStorageKey) {
+      sessionStorage.setItem(pageStorageKey, String(totalPages));
+    }
+  }, [currentPage, hasRestoredPage, pageStorageKey, totalPages]);
+
+  const changePage = (page: number) => {
+    setCurrentPage(page);
+    if (pageStorageKey) sessionStorage.setItem(pageStorageKey, String(page));
+  };
+
   const paginatedCustomers = filteredAndSortedCustomers.slice(
     (currentPage - 1) * ITEMS_PER_PAGE,
     currentPage * ITEMS_PER_PAGE,
@@ -362,7 +407,7 @@ export const CustomerList = ({
           <m.button
             whileHover={{ x: -2 }}
             whileTap={{ scale: 0.95 }}
-            onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+            onClick={() => changePage(Math.max(1, currentPage - 1))}
             disabled={currentPage === 1}
             className="px-6 py-2.5 text-xs font-black uppercase tracking-widest text-slate-500 hover:text-primary-600 disabled:opacity-30 transition-all duration-300 bg-white/60 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl border border-slate-200/60 dark:border-white/5"
           >
@@ -375,7 +420,9 @@ export const CustomerList = ({
           <m.button
             whileHover={{ x: 2 }}
             whileTap={{ scale: 0.95 }}
-            onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+            onClick={() =>
+              changePage(Math.min(totalPages, currentPage + 1))
+            }
             disabled={currentPage === totalPages}
             className="px-6 py-2.5 text-xs font-black uppercase tracking-widest text-slate-500 hover:text-primary-600 disabled:opacity-30 transition-all duration-300 bg-white/60 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl border border-slate-200/60 dark:border-white/5"
           >
