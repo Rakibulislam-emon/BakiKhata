@@ -1,32 +1,25 @@
 "use client";
 
-import { m } from "@/lib/framer";
-import { UserPlus, Wallet, BarChart3 } from "lucide-react";
+import { ArrowDownLeft, CircleUserRound, ReceiptText } from "lucide-react";
 
 const steps = [
   {
-    num: "০১",
+    number: "১",
     title: "অ্যাকাউন্ট খুলুন",
-    description:
-      "মাত্র ১ মিনিটে আপনার মোবাইল নম্বর দিয়ে ফ্রি অ্যাকাউন্ট খুলুন। কোনো ক্রেডিট কার্ডের প্রয়োজন নেই।",
-    icon: UserPlus,
-    color: "bg-blue-500",
+    description: "ইমেইল ও পাসওয়ার্ড দিয়ে লগ ইন করুন বা নতুন অ্যাকাউন্ট তৈরি করুন।",
+    icon: CircleUserRound,
   },
   {
-    num: "০২",
-    title: "লেনদেন যোগ করুন",
-    description:
-      "কাস্টমারের নাম ও টাকার পরিমাণ লিখুন। অটোমেটিক মেসেজ চলে যাবে কাস্টমারের কাছে।",
-    icon: Wallet,
-    color: "bg-emerald-500",
+    number: "২",
+    title: "লেনদেন লিখুন",
+    description: "গ্রাহকের নাম, পরিমাণ এবং পাওনা বা জমার ধরন যোগ করুন।",
+    icon: ReceiptText,
   },
   {
-    num: "০৩",
-    title: "রিপোর্ট দেখুন",
-    description:
-      "ড্যাশবোর্রে দেখুন আপনার মোট পাওনা ও জমা। ব্যবসার অবস্থা বুঝুন সহজেই।",
-    icon: BarChart3,
-    color: "bg-purple-500",
+    number: "৩",
+    title: "হিসাব মিলিয়ে নিন",
+    description: "ব্যালেন্স, পরিশোধের অবস্থা ও আজকের পাওনা লেনদেন দেখুন।",
+    icon: ArrowDownLeft,
   },
 ];
 
@@ -34,50 +27,35 @@ export function HowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="py-24 bg-secondary-50 relative overflow-hidden"
+      className="scroll-mt-20 border-y border-slate-200 bg-white py-16 sm:py-20"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-20">
-          <m.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-3xl md:text-5xl font-bold text-secondary-900 mb-6"
-          >
-            কিভাবে কাজ করে?
-          </m.h2>
-          <p className="text-lg text-secondary-600">
-            মাত্র ৩টি সহজ ধাপে শুরু করুন
-          </p>
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="max-w-2xl">
+          <p className="text-sm font-semibold text-emerald-700">শুরু করা সহজ</p>
+          <h2 className="mt-2 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
+            তিন ধাপে হিসাব রাখুন।
+          </h2>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8 relative">
-          {/* Connector Line */}
-          <div className="hidden md:block absolute top-8 left-[16%] right-[16%] h-0.5 bg-gradient-to-r from-secondary-200 via-primary-200 to-secondary-200" />
-
-          {steps.map((step, i) => (
-            <m.div
-              key={i}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.2, duration: 0.5 }}
-              viewport={{ once: true }}
-              className="relative flex flex-col items-center text-center group"
+        <ol className="mt-9 grid gap-3 md:grid-cols-3">
+          {steps.map(({ number, title, description, icon: Icon }) => (
+            <li
+              key={number}
+              className="rounded-2xl border border-slate-200 bg-slate-50 p-5"
             >
-              <div
-                className={`w-16 h-16 rounded-2xl flex items-center justify-center text-white text-xl font-bold shadow-lg mb-6 relative z-10 group-hover:scale-110 transition-transform duration-300 ${step.color}`}
-              >
-                <step.icon className="w-8 h-8" />
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-semibold text-emerald-800">
+                  ধাপ {number}
+                </span>
+                <Icon className="h-5 w-5 text-slate-500" aria-hidden="true" />
               </div>
-              <h3 className="text-xl font-bold text-secondary-900 mb-3">
-                {step.title}
-              </h3>
-              <p className="text-secondary-600 leading-relaxed max-w-xs">
-                {step.description}
+              <h3 className="mt-5 font-semibold text-slate-900">{title}</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-600">
+                {description}
               </p>
-            </m.div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

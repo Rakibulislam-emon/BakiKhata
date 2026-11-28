@@ -1,25 +1,11 @@
 "use client";
 
-import {
-  Home,
-  Settings,
-  LogOut,
-  X,
-  TrendingDown,
-  TrendingUp,
-} from "lucide-react";
+import { BookOpenText, LogOut, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/hooks/useAuth";
-import { toast } from "sonner";
-import { m, AnimatePresence } from "@/lib/framer";
-
-const navItems = [
-  { icon: Home, label: "ড্যাশবোর্ড", href: "/dashboard" },
-  { icon: TrendingUp, label: "পাওনা তালিকা", href: "/dashboard/receivables" },
-  { icon: TrendingDown, label: "জমা তালিকা", href: "/dashboard/payables" },
-  { icon: Settings, label: "সেটিংস", href: "/dashboard/settings" },
-];
+import { DashboardNavigation } from "@/components/layout/DashboardNavigation";
+import { useEffect, useRef } from "react";
 
 interface MobileSidebarProps {
   isOpen: boolean;
@@ -29,126 +15,129 @@ interface MobileSidebarProps {
 export function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
   const pathname = usePathname();
   const { logout } = useAuth();
+  const panelRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
-  const handleLogout = async () => {
-    onClose();
-    await logout();
-  };
+  useEffect(() => {
+    if (!isOpen) return;
+
+    closeButtonRef.current?.focus();
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+      const focusableElements =
+        panelRef.current?.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]):not([tabindex="-1"])',
+        );
+      if (!focusableElements?.length) return;
+
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+      if (event.shiftKey && document.activeElement === firstElement) {
+        event.preventDefault();
+        lastElement.focus();
+      } else if (!event.shiftKey && document.activeElement === lastElement) {
+        event.preventDefault();
+        firstElement.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onClose]);
 
   return (
-    <AnimatePresence>
+    <>
       {isOpen && (
-        <>
-          {/* Backdrop */}
-          <m.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+        <div
+          ref={panelRef}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="mobile-sidebar-title"
+          className="fixed inset-0 z-50 md:hidden"
+        >
+          <button
+            type="button"
+            aria-label="মেনু বন্ধ করুন"
+            tabIndex={-1}
             onClick={onClose}
-            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 md:hidden"
+            className="absolute inset-0 cursor-default bg-slate-950/30 backdrop-blur-[2px]"
           />
 
-          {/* Sidebar Panel */}
-          <m.aside
-            initial={{ x: "-100%", opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            exit={{ x: "-100%", opacity: 0 }}
-            transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="fixed left-0 top-0 h-full w-[280px] bg-white/80 dark:bg-slate-900/80 backdrop-blur-2xl z-50 shadow-[20px_0_50px_-10px_rgba(0,0,0,0.1)] md:hidden border-r border-white/20 dark:border-white/5"
+          <aside
+            className="absolute bottom-0 left-0 top-0 z-10 flex h-dvh w-[min(18rem,calc(100vw-2rem))] flex-col border-r border-slate-200 bg-white shadow-xl shadow-slate-900/10"
           >
-            <div className="flex items-center justify-between p-8">
-              <m.div
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 }}
-              >
-                <h1 className="text-2xl font-bold bg-gradient-to-br from-primary-600 to-primary-800 bg-clip-text text-transparent tracking-tight">
-                  বাকি খাতা
-                </h1>
-                <p className="text-[10px] uppercase tracking-widest text-slate-400 font-bold mt-1">
-                  Premium Edition
-                </p>
-              </m.div>
-              <m.button
-                whileTap={{ scale: 0.9 }}
+            <header className="flex items-center justify-between px-5 pb-6 pt-6">
+              <Link
+                href="/dashboard"
                 onClick={onClose}
-                className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full text-slate-400 transition-colors"
-                aria-label="Close sidebar"
+                className="group flex min-w-0 items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-4"
               >
-                <X className="w-5 h-5" />
-              </m.button>
-            </div>
-
-            <nav className="flex-1 px-4 space-y-1.5 mt-4">
-              {navItems.map((item, idx) => {
-                const isActive = pathname === item.href;
-
-                let activeClass =
-                  "bg-primary-500 text-white shadow-lg shadow-primary-500/30";
-                let inactiveClass =
-                  "text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-primary-600";
-                let iconActive = "text-white";
-                let iconInactive =
-                  "text-slate-400 group-hover:text-primary-500";
-
-                if (item.href === "/dashboard/receivables") {
-                  activeClass =
-                    "bg-emerald-500 text-white shadow-lg shadow-emerald-500/30";
-                  inactiveClass =
-                    "text-slate-600 dark:text-slate-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/10 hover:text-emerald-600";
-                  iconInactive = "text-emerald-500 transition-colors";
-                } else if (item.href === "/dashboard/payables") {
-                  activeClass =
-                    "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30";
-                  inactiveClass =
-                    "text-slate-600 dark:text-slate-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/10 hover:text-indigo-600";
-                  iconInactive = "text-indigo-500 transition-colors";
-                }
-
-                return (
-                  <m.div
-                    key={item.href}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.1 + idx * 0.05 }}
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-700 text-white">
+                  <BookOpenText
+                    aria-hidden="true"
+                    className="h-5 w-5"
+                    strokeWidth={1.8}
+                  />
+                </span>
+                <span className="min-w-0">
+                  <span
+                    id="mobile-sidebar-title"
+                    className="block text-base font-bold leading-6 text-slate-900"
                   >
-                    <Link
-                      href={item.href}
-                      onClick={onClose}
-                      className={`flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all duration-300 group
-                        ${isActive ? activeClass : inactiveClass}
-                      `}
-                    >
-                      <item.icon
-                        className={`w-5 h-5 ${
-                          isActive ? iconActive : iconInactive
-                        }`}
-                        strokeWidth={isActive ? 2.5 : 2}
-                      />
-                      <span className="font-semibold text-sm">
-                        {item.label}
-                      </span>
-                    </Link>
-                  </m.div>
-                );
-              })}
-            </nav>
-
-            <div className="absolute bottom-0 left-0 w-full p-6 border-t border-slate-100 dark:border-white/5">
-              <m.button
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.4 }}
-                onClick={handleLogout}
-                className="flex items-center gap-3 w-full px-4 py-3.5 text-slate-500 hover:bg-rose-50 dark:hover:bg-rose-900/10 hover:text-rose-500 rounded-2xl transition-all duration-300 group font-semibold text-sm"
+                    বাকি খাতা
+                  </span>
+                  <span className="block text-xs leading-5 text-slate-500">
+                    গ্রাহক হিসাব ব্যবস্থাপনা
+                  </span>
+                </span>
+              </Link>
+              <button
+                ref={closeButtonRef}
+                type="button"
+                onClick={onClose}
+                className="ml-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                aria-label="মেনু বন্ধ করুন"
               >
-                <LogOut className="w-5 h-5 text-slate-400 group-hover:text-rose-500" />
-                <span>লগআউট</span>
-              </m.button>
+                <X aria-hidden="true" className="h-5 w-5" />
+              </button>
+            </header>
+
+            <div className="px-6 pb-2">
+              <p className="text-[11px] font-semibold tracking-wide text-slate-400">
+                মেনু
+              </p>
             </div>
-          </m.aside>
-        </>
+            <DashboardNavigation
+              pathname={pathname}
+              onNavigate={onClose}
+            />
+
+            <div className="mt-auto border-t border-slate-100 p-4">
+              <button
+                onClick={async () => {
+                  onClose();
+                  await logout();
+                }}
+                className="group flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-rose-50 hover:text-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2"
+              >
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 transition-colors group-hover:text-rose-600">
+                  <LogOut
+                    aria-hidden="true"
+                    className="h-5 w-5"
+                    strokeWidth={1.8}
+                  />
+                </span>
+                <span>লগআউট</span>
+              </button>
+            </div>
+          </aside>
+        </div>
       )}
-    </AnimatePresence>
+    </>
   );
 }

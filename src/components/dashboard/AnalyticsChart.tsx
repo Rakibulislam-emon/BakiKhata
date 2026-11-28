@@ -30,10 +30,10 @@ const CustomTooltip = ({ active, payload, label }: any) => {
       <m.div
         initial={{ opacity: 0, scale: 0.95, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-2xl border border-slate-200/50 dark:border-white/10 p-4 rounded-2xl shadow-2xl ring-1 ring-black/5 dark:ring-white/5 space-y-3"
+        className="space-y-3 rounded-xl border border-slate-200 bg-white p-3 shadow-lg"
       >
         <div className="flex items-center justify-between gap-4 border-b border-slate-100 dark:border-white/5 pb-2">
-          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">
+          <p className="text-xs font-medium text-slate-500">
             {label}
           </p>
         </div>
@@ -48,7 +48,7 @@ const CustomTooltip = ({ active, payload, label }: any) => {
                   className="w-2.5 h-2.5 rounded-full shadow-sm"
                   style={{ backgroundColor: entry.color }}
                 />
-                <span className="text-xs font-bold text-slate-600 dark:text-slate-300">
+                <span className="text-sm font-medium text-slate-700">
                   {entry.name === "receivable" ? "পাওনা" : "জমা"}:
                 </span>
               </span>
@@ -91,46 +91,48 @@ export function AnalyticsChart({ data }: AnalyticsChartProps) {
   const xInterval = data.length > 20 ? 3 : 0;
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full min-w-0 space-y-3">
       {/* Interactive Legend */}
-      <div className="flex flex-wrap items-center gap-2 px-2">
+      <div className="flex flex-wrap items-center gap-2">
         <button
+          type="button"
+          aria-pressed={activeSeries.receivable}
           onClick={() => toggleSeries("receivable")}
-          className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border-2 transition-all duration-300 ${
+          className={`flex min-h-11 items-center gap-2 rounded-lg border px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 ${
             activeSeries.receivable
-              ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-600 dark:text-emerald-400 shadow-sm"
-              : "bg-slate-100 dark:bg-slate-800/50 border-transparent text-slate-500 dark:text-slate-400"
+              ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+              : "border-slate-200 bg-white text-slate-500"
           }`}
         >
           <div
-            className={`w-2 h-2 rounded-full ${activeSeries.receivable ? "bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]" : "bg-slate-300 dark:bg-slate-600"}`}
+            aria-hidden="true"
+            className={`h-2 w-2 rounded-full ${activeSeries.receivable ? "bg-emerald-600" : "bg-slate-300"}`}
           />
-          <span className="text-[9px] font-black uppercase tracking-widest">
-            পাওনা
-          </span>
+          <span>পাওনা</span>
         </button>
         <button
+          type="button"
+          aria-pressed={activeSeries.payable}
           onClick={() => toggleSeries("payable")}
-          className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border-2 transition-all duration-300 ${
+          className={`flex min-h-11 items-center gap-2 rounded-lg border px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 ${
             activeSeries.payable
-              ? "bg-indigo-500/10 border-indigo-500/20 text-indigo-600 dark:text-indigo-400 shadow-sm"
-              : "bg-slate-100 dark:bg-slate-800/50 border-transparent text-slate-500 dark:text-slate-400"
+              ? "border-indigo-200 bg-indigo-50 text-indigo-800"
+              : "border-slate-200 bg-white text-slate-500"
           }`}
         >
           <div
-            className={`w-2 h-2 rounded-full ${activeSeries.payable ? "bg-indigo-500 shadow-[0_0_8px_rgba(79,70,229,0.5)]" : "bg-slate-300 dark:bg-slate-600"}`}
+            aria-hidden="true"
+            className={`h-2 w-2 rounded-full ${activeSeries.payable ? "bg-indigo-600" : "bg-slate-300"}`}
           />
-          <span className="text-[9px] font-black uppercase tracking-widest">
-            জমা
-          </span>
+          <span>জমা</span>
         </button>
       </div>
 
-      <div className="w-full h-[300px] sm:h-[350px]">
+      <div className="h-[280px] w-full min-w-0 sm:h-[300px]">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart
             data={data}
-            margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
+            margin={{ top: 8, right: 8, left: -18, bottom: 0 }}
           >
             <defs>
               <linearGradient id="colorReceivable" x1="0" y1="0" x2="0" y2="1">
@@ -143,20 +145,20 @@ export function AnalyticsChart({ data }: AnalyticsChartProps) {
               </linearGradient>
             </defs>
             <CartesianGrid
-              strokeDasharray="1 6"
+              strokeDasharray="3 6"
               vertical={false}
               stroke="currentColor"
-              className="text-slate-300 dark:text-white/10"
-              strokeWidth={2}
+              className="text-slate-200"
+              strokeWidth={1}
             />
             <XAxis
               dataKey="date"
               axisLine={false}
               tickLine={false}
               tickFormatter={(value) => typeof value === 'string' ? value.split(' ')[0] : value}
-              tick={{ fill: "currentColor", fontSize: 9, fontWeight: 900 }}
-              className="text-slate-400 uppercase tracking-tighter"
-              dy={15}
+              tick={{ fill: "currentColor", fontSize: 11, fontWeight: 500 }}
+              className="text-slate-500"
+              dy={10}
               interval={xInterval}
             />
             <YAxis
@@ -165,8 +167,8 @@ export function AnalyticsChart({ data }: AnalyticsChartProps) {
               tickFormatter={(value) =>
                 value >= 1000 ? `${(value / 1000).toFixed(1)}k` : value
               }
-              tick={{ fill: "currentColor", fontSize: 9, fontWeight: 900 }}
-              className="text-slate-300 dark:text-white/5"
+              tick={{ fill: "currentColor", fontSize: 11, fontWeight: 500 }}
+              className="text-slate-400"
             />
             <Tooltip
               content={<CustomTooltip />}
@@ -182,10 +184,10 @@ export function AnalyticsChart({ data }: AnalyticsChartProps) {
               dataKey="receivable"
               name="receivable"
               stroke="#10b981"
-              strokeWidth={3}
+              strokeWidth={2}
               fillOpacity={1}
               fill="url(#colorReceivable)"
-              animationDuration={1500}
+              animationDuration={300}
               hide={!activeSeries.receivable}
               activeDot={{
                 r: 6,
@@ -199,11 +201,10 @@ export function AnalyticsChart({ data }: AnalyticsChartProps) {
               dataKey="payable"
               name="payable"
               stroke="#4f46e5"
-              strokeWidth={3}
+              strokeWidth={2}
               fillOpacity={1}
               fill="url(#colorPayable)"
-              animationDuration={1500}
-              animationBegin={300}
+              animationDuration={300}
               hide={!activeSeries.payable}
               activeDot={{
                 r: 6,

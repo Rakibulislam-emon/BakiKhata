@@ -5,12 +5,11 @@ import {
   Mail,
   Loader2,
   ArrowRight,
-  UserPlus,
-  LogIn,
   Eye,
   EyeOff,
+  BookOpen,
 } from "lucide-react";
-import { m, AnimatePresence } from "@/lib/framer";
+import Link from "next/link";
 
 const getBengaliErrorMessage = (error: string) => {
   const err = error.toLowerCase();
@@ -65,159 +64,202 @@ export const Auth = () => {
           "রেজিস্ট্রেশন সফল হয়েছে! অনুগ্রহ করে আপনার ইমেইল চেক করুন।"
         );
       }
-    } catch (err: any) {
-      setError(getBengaliErrorMessage(err.message));
+    } catch (err: unknown) {
+      setError(
+        getBengaliErrorMessage(err instanceof Error ? err.message : ""),
+      );
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
-      {/* Decorative Background Elements */}
-      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary-400/20 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-primary-600/20 rounded-full blur-[100px] pointer-events-none" />
-
-      <m.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="max-w-md w-full glass-card p-8 relative z-10"
-      >
-        <div className="text-center mb-8">
-          <m.div
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ delay: 0.2 }}
-            className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary-100 text-primary-600 mb-4 shadow-soft"
-          >
-            {isLogin ? (
-              <LogIn className="w-8 h-8" />
-            ) : (
-              <UserPlus className="w-8 h-8" />
-            )}
-          </m.div>
-          <h1 className="text-3xl font-bold text-secondary-900 mb-2">
-            বাকি খাতা
-          </h1>
-          <p className="text-secondary-500">
-            {isLogin
-              ? "আপনার একাউন্টে লগ ইন করুন"
-              : "বিনামূল্যে নতুন একাউন্ট খুলুন"}
+    <main className="min-h-screen bg-white dark:bg-slate-950 lg:grid lg:grid-cols-2">
+      <section className="hidden lg:flex flex-col justify-between bg-slate-950 px-12 py-10 text-white xl:px-20">
+        <Link href="/" className="inline-flex items-center gap-3 w-fit">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500 text-white">
+            <BookOpen className="h-5 w-5" />
+          </span>
+          <span className="text-xl font-semibold">বাকি খাতা</span>
+        </Link>
+        <div className="max-w-lg py-16">
+          <p className="text-sm font-medium text-emerald-300 mb-4">
+            গ্রাহকের হিসাব, এক জায়গায়
+          </p>
+          <h2 className="text-4xl xl:text-5xl font-semibold leading-tight tracking-tight">
+            প্রতিদিনের লেনদেন রাখুন পরিষ্কারভাবে।
+          </h2>
+          <p className="mt-5 max-w-md text-base leading-7 text-slate-300">
+            পাওনা ও জমার হিসাব, পরিশোধের অবস্থা এবং গ্রাহকভিত্তিক লেনদেনের
+            ইতিহাস দেখুন একই খাতায়।
           </p>
         </div>
+        <p className="text-sm text-slate-400">
+          আপনার হিসাব, আপনার নিয়ন্ত্রণে।
+        </p>
+      </section>
 
-        <form onSubmit={handleAuth} className="space-y-6">
-          <AnimatePresence mode="wait">
-            {error && (
-              <m.div
-                key="error-msg"
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: "auto" }}
-                exit={{ opacity: 0, height: 0 }}
-                className="p-4 bg-red-50 text-red-600 rounded-xl text-sm border border-red-100 flex items-center gap-2"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-red-500 flex-shrink-0" />
-                {error}
-              </m.div>
-            )}
-            {message && (
-              <m.div
-                key="success-msg"
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: "auto" }}
-                exit={{ opacity: 0, height: 0 }}
-                className="p-4 bg-primary-50 text-primary-700 rounded-xl text-sm border border-primary-100 flex items-center gap-2"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-primary-500 flex-shrink-0" />
-                {message}
-              </m.div>
-            )}
-          </AnimatePresence>
+      <section className="flex min-h-screen items-center justify-center px-4 py-10 sm:px-8">
+        <div className="w-full max-w-md">
+          <Link
+            href="/"
+            className="lg:hidden inline-flex items-center gap-2 text-slate-900 dark:text-white mb-10"
+          >
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 text-white">
+              <BookOpen className="h-5 w-5" />
+            </span>
+            <span className="font-semibold">বাকি খাতা</span>
+          </Link>
 
-          <div className="space-y-4">
+          <div className="mb-7">
+            <h1 className="text-2xl font-semibold text-slate-900 dark:text-white">
+              {isLogin ? "আবার স্বাগতম" : "নতুন অ্যাকাউন্ট খুলুন"}
+            </h1>
+            <p className="mt-2 text-slate-600 dark:text-slate-400">
+              {isLogin
+                ? "আপনার হিসাব দেখতে লগ ইন করুন।"
+                : "শুরু করতে আপনার ইমেইল ও পাসওয়ার্ড দিন।"}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-1 rounded-xl bg-slate-100 dark:bg-slate-900 p-1 mb-6">
+            <button
+              type="button"
+              onClick={() => {
+                setIsLogin(true);
+                setError("");
+                setMessage("");
+              }}
+              aria-pressed={isLogin}
+              className={`min-h-[44px] rounded-lg text-sm font-medium transition-colors ${
+                isLogin
+                  ? "bg-white text-slate-900 shadow-sm dark:bg-slate-800 dark:text-white"
+                  : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+              }`}
+            >
+              লগ ইন
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setIsLogin(false);
+                setError("");
+                setMessage("");
+              }}
+              aria-pressed={!isLogin}
+              className={`min-h-[44px] rounded-lg text-sm font-medium transition-colors ${
+                !isLogin
+                  ? "bg-white text-slate-900 shadow-sm dark:bg-slate-800 dark:text-white"
+                  : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+              }`}
+            >
+              সাইন আপ
+            </button>
+          </div>
+
+          {error && (
+            <div
+              role="alert"
+              className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+            >
+              {error}
+            </div>
+          )}
+          {message && (
+            <div
+              role="status"
+              className="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+            >
+              {message}
+            </div>
+          )}
+
+          <form onSubmit={handleAuth} className="space-y-5">
             <div>
-              <label className="block text-sm font-medium text-secondary-700 mb-1.5 ml-1">
+              <label
+                htmlFor="auth-email"
+                className="mb-2 block text-sm font-medium text-slate-800 dark:text-slate-200"
+              >
                 ইমেইল
               </label>
-              <div className="relative group">
-                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 text-secondary-400 w-5 h-5 group-focus-within:text-primary-500 transition-colors" />
+              <div className="relative">
+                <Mail className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                 <input
+                  id="auth-email"
                   type="email"
+                  autoComplete="email"
                   value={email}
                   disabled={loading}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="input-field disabled:opacity-50 disabled:cursor-not-allowed"
-                  placeholder="you@example.com"
+                  className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white pl-10 pr-3 text-base text-slate-900 outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                  placeholder="name@example.com"
                   required
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-secondary-700 mb-1.5 ml-1">
-                পাসওয়ার্ড
+              <label
+                htmlFor="auth-password"
+                className="mb-2 block text-sm font-medium text-slate-800 dark:text-slate-200"
+              >
+                পাসওয়ার্ড
               </label>
-              <div className="relative group">
-                <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 text-secondary-400 w-5 h-5 group-focus-within:text-primary-500 transition-colors" />
+              <div className="relative">
+                <Lock className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                 <input
+                  id="auth-password"
                   type={showPassword ? "text" : "password"}
+                  autoComplete={isLogin ? "current-password" : "new-password"}
                   value={password}
                   disabled={loading}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="input-field pr-12 disabled:opacity-50 disabled:cursor-not-allowed"
-                  placeholder="••••••••"
+                  className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white pl-10 pr-14 text-base text-slate-900 outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                  placeholder="কমপক্ষে ৬ অক্ষর"
                   required
                   minLength={6}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center text-secondary-400 hover:text-secondary-600 transition-colors"
+                  className="absolute right-1 top-1/2 flex min-h-[44px] min-w-[44px] -translate-y-1/2 items-center justify-center rounded-lg text-slate-500 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600 dark:text-slate-400 dark:hover:text-white"
                   aria-label={showPassword ? "পাসওয়ার্ড লুকান" : "পাসওয়ার্ড দেখান"}
                 >
                   {showPassword ? (
-                    <EyeOff className="w-5 h-5" />
+                    <EyeOff className="h-5 w-5" />
                   ) : (
-                    <Eye className="w-5 h-5" />
+                    <Eye className="h-5 w-5" />
                   )}
                 </button>
               </div>
             </div>
-          </div>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full btn-primary disabled:opacity-70 disabled:cursor-not-allowed"
-          >
-            {loading ? (
-              <Loader2 className="w-5 h-5 animate-spin" />
-            ) : (
-              <>
-                {isLogin ? "লগ ইন" : "সাইন আপ"}
-                <ArrowRight className="w-5 h-5" />
-              </>
-            )}
-          </button>
-        </form>
+            <button
+              type="submit"
+              disabled={loading}
+              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 text-base font-semibold text-white transition-colors hover:bg-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+            >
+              {loading ? (
+                <>
+                  <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
+                  <span>{isLogin ? "লগ ইন হচ্ছে..." : "অ্যাকাউন্ট তৈরি হচ্ছে..."}</span>
+                </>
+              ) : (
+                <>
+                  {isLogin ? "লগ ইন করুন" : "অ্যাকাউন্ট তৈরি করুন"}
+                  <ArrowRight className="h-4 w-4" />
+                </>
+              )}
+            </button>
+          </form>
 
-        <div className="mt-8 text-center">
-          <button
-            onClick={() => {
-              setIsLogin(!isLogin);
-              setError("");
-              setMessage("");
-            }}
-            disabled={loading}
-            className="text-sm text-secondary-500 hover:text-primary-600 font-medium transition-colors disabled:opacity-50"
-          >
-            {isLogin
-              ? "একাউন্ট নেই? নতুন একাউন্ট খুলুন"
-              : "আগেই একাউন্ট আছে? লগ ইন করুন"}
-          </button>
+          <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
+            <Link href="/" className="font-medium text-emerald-700 hover:underline dark:text-emerald-400">
+              হোম পেজে ফিরে যান
+            </Link>
+          </p>
         </div>
-      </m.div>
-    </div>
+      </section>
+    </main>
   );
 };

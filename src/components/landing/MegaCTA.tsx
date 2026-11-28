@@ -1,57 +1,25 @@
-"use client";
-
-import { m } from "@/lib/framer";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 export function MegaCTA() {
   return (
-    <section className="py-24 relative overflow-hidden">
-      <div className="absolute inset-0 bg-secondary-900 z-0">
-        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay" />
-        <div className="absolute -top-[50%] -left-[50%] w-[200%] h-[200%] bg-gradient-to-br from-primary-600/20 via-purple-900/40 to-secondary-900/80 animate-spin-slow origin-center blur-3xl" />
-      </div>
-
-      <div className="max-w-4xl mx-auto px-4 relative z-10 text-center">
-        <m.h2
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-4xl md:text-6xl font-bold text-white mb-8 tracking-tight"
-        >
-          হিসাব রাখার ধরন বদলানোর <br />
-          <span className="text-primary-400">সময় এখনই</span>
-        </m.h2>
-
-        <m.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          viewport={{ once: true }}
-          className="text-xl text-secondary-300 mb-12 max-w-2xl mx-auto"
-        >
-          হাজারো মানুষ বাকি খাতা ব্যবহার করে তাদের হিসাব রাখার দুশ্চিন্তা
-          কমিয়েছেন। আপনি কেন পিছিয়ে থাকবেন?
-        </m.p>
-
-        <m.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          viewport={{ once: true }}
-        >
-          <Link
-            href="/login"
-            className="inline-flex items-center gap-2 bg-white text-secondary-900 px-10 py-5 rounded-full font-bold text-lg hover:bg-primary-50 hover:scale-105 transition-all shadow-xl shadow-primary-900/20"
-          >
-            ফ্রি একাউন্ট খুলুন
-            <ArrowRight className="w-5 h-5" />
-          </Link>
-          <p className="mt-4 text-sm text-secondary-400 font-medium">
-            ১ মিনিটেই সেটআপ • সম্পূর্ণ ফ্রি
+    <section className="bg-slate-950 py-14 text-white sm:py-16">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 sm:px-6 md:flex-row md:items-center md:justify-between">
+        <div className="max-w-2xl">
+          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+            আপনার পরের লেনদেনটি লিখে রাখুন।
+          </h2>
+          <p className="mt-2 leading-7 text-slate-300">
+            গ্রাহকের হিসাব যোগ করতে বা দেখতে অ্যাকাউন্টে প্রবেশ করুন।
           </p>
-        </m.div>
+        </div>
+        <Link
+          href="/login"
+          className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 font-semibold text-slate-950 transition-colors hover:bg-emerald-400"
+        >
+          লগ ইন / সাইন আপ
+          <ArrowRight className="h-4 w-4" />
+        </Link>
       </div>
     </section>
   );

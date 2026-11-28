@@ -1,11 +1,9 @@
 "use client";
 
-import React from "react";
+import { Clock, TrendingDown, TrendingUp, X } from "lucide-react";
+import Link from "next/link";
 import { Transaction } from "@/types";
 import { formatCurrency, formatDateTime } from "@/lib/utils";
-import { Clock, X, ChevronRight, TrendingDown, TrendingUp } from "lucide-react";
-import { m, AnimatePresence } from "@/lib/framer";
-import { useRouter } from "next/navigation";
 
 interface RecentTransactionsProps {
   transactions: Transaction[];
@@ -16,132 +14,135 @@ interface RecentTransactionsProps {
 export const RecentTransactions = ({
   transactions,
   onClearRecent,
-  onDeleteTransaction,
 }: RecentTransactionsProps) => {
-  const router = useRouter();
-
-  if (transactions.length === 0) return null;
-
   return (
-    <div className="w-full">
-      <h3 className="text-xl  text-center font-black text-slate-900 dark:text-white tracking-tight  gap-3">
-        সাম্প্রতিক অ্যাক্টিভিটি
-      </h3>
-      <div className="flex items-center justify-between mb-6">
-        <h3 className="text-xl  font-black text-slate-900 dark:text-white tracking-tight  gap-3">
-          <span className="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[10px] font-black uppercase tracking-widest">
-            সর্বশেষ ৫টি
-          </span>
-        </h3>
-        <m.button
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          onClick={onClearRecent}
-          className="text-xs font-bold text- text-slate-400 hover:text-rose-500 transition-colors px-3 py-1 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-900/10"
-        >
-          ক্লিয়ার করুন
-        </m.button>
-      </div>
+    <section aria-labelledby="recent-transactions-title" className="space-y-4">
+      <header className="flex items-center justify-between gap-3">
+        <div>
+          <h2
+            id="recent-transactions-title"
+            className="text-lg font-semibold text-slate-900"
+          >
+            সাম্প্রতিক লেনদেন
+          </h2>
+          <p className="mt-1 text-sm text-slate-500">
+            {transactions.length > 0
+              ? `সর্বশেষ ${transactions.length}টি হিসাব`
+              : "নতুন লেনদেন এখানে দেখা যাবে"}
+          </p>
+        </div>
+        {transactions.length > 0 && (
+          <button
+            type="button"
+            onClick={onClearRecent}
+            className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-slate-500 transition-colors hover:bg-rose-50 hover:text-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2 sm:px-3"
+          >
+            <X aria-hidden="true" className="h-4 w-4" />
+            <span>তালিকা পরিষ্কার</span>
+          </button>
+        )}
+      </header>
 
-      <div className="space-y-3">
-        <AnimatePresence mode="popLayout">
-          {transactions.map((transaction, index) => {
+      {transactions.length === 0 ? (
+        <div className="flex min-h-48 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 text-center">
+          <Clock
+            aria-hidden="true"
+            className="mb-3 h-8 w-8 text-slate-400"
+          />
+          <p className="font-medium text-slate-800">
+            এখনো কোনো সাম্প্রতিক লেনদেন নেই
+          </p>
+          <p className="mt-1 text-sm text-slate-500">
+            নতুন হিসাব যোগ করলে সেটি এই তালিকায় দেখা যাবে।
+          </p>
+        </div>
+      ) : (
+        <ul className="divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white">
+          {transactions.map((transaction) => {
             const isReceivable = transaction.amount >= 0;
             const isPaid = transaction.isPaid;
-
-            const textColor = isPaid
-              ? "text-slate-500"
-              : isReceivable
-                ? "text-emerald-600"
-                : "text-indigo-600";
-
             const route = isReceivable ? "receivables" : "payables";
+            const amountColor = isPaid
+              ? "text-slate-600"
+              : isReceivable
+                ? "text-emerald-700"
+                : "text-indigo-700";
 
             return (
-              <m.div
-                layout
-                key={transaction.id}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ delay: index * 0.08, duration: 0.4 }}
-                onClick={() => {
-                  router.push(
-                    `/dashboard/${route}/${encodeURIComponent(
-                      transaction.customerName,
-                    )}`,
-                  );
-                }}
-                className="group relative flex items-center justify-between p-4 rounded-[1.5rem] bg-white dark:bg-slate-900/50 hover:bg-slate-50 dark:hover:bg-slate-800/80 border border-slate-100 dark:border-white/5 shadow-sm hover:shadow-xl hover:shadow-slate-200/50 dark:hover:shadow-none transition-all duration-300 cursor-pointer overflow-hidden"
-              >
-                <div
-                  className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-transparent via-current to-transparent opacity-0 group-hover:opacity-100 transition-opacity"
-                  style={{
-                    color: isPaid
-                      ? "#94a3b8"
-                      : isReceivable
-                        ? "#10b981"
-                        : "#4f46e5",
-                  }}
-                />
-
-                <div className="flex items-center gap-4 relative z-10">
-                  <div
-                    className={`w-12 h-12 rounded-2xl flex items-center justify-center text-base font-black transition-transform group-hover:scale-110 duration-500 ${
-                      isPaid
-                        ? "bg-slate-100 text-slate-500"
-                        : isReceivable
-                          ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10"
-                          : "bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10"
-                    }`}
-                  >
-                    {transaction.customerName.charAt(0).toUpperCase()}
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-slate-800 dark:text-slate-200 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
-                      {transaction.customerName}
-                    </h4>
-                    <div className="flex items-center gap-2 text-[10px] font-medium text-slate-400 mt-0.5">
-                      <span className="flex items-center gap-1">
-                        <Clock className="w-3 h-3" />{" "}
-                        {formatDateTime(transaction.date)}
+              <li key={transaction.id}>
+                <Link
+                  href={`/dashboard/${route}/${encodeURIComponent(
+                    transaction.customerName,
+                  )}`}
+                  className="group flex min-h-[76px] items-center justify-between gap-3 px-3 py-3 transition-colors hover:bg-slate-50 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-600 sm:px-4"
+                >
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-sm font-semibold ${
+                        isPaid
+                          ? "bg-slate-100 text-slate-600"
+                          : isReceivable
+                            ? "bg-emerald-50 text-emerald-700"
+                            : "bg-indigo-50 text-indigo-700"
+                      }`}
+                    >
+                      {transaction.customerName.charAt(0).toUpperCase()}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block truncate text-sm font-semibold text-slate-900">
+                        {transaction.customerName}
                       </span>
-                      <span>•</span>
-                      <span className="truncate max-w-[120px]">
-                        {transaction.description || "কোনো বিবরণ নেই"}
+                      <span className="mt-1 flex min-w-0 items-center gap-1.5 text-xs text-slate-500">
+                        <Clock
+                          aria-hidden="true"
+                          className="h-3.5 w-3.5 shrink-0"
+                        />
+                        <span className="shrink-0">
+                          {formatDateTime(transaction.date)}
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span className="truncate">
+                          {transaction.description || "কোনো বিবরণ নেই"}
+                        </span>
                       </span>
-                    </div>
+                    </span>
                   </div>
-                </div>
 
-                <div className="text-right flex flex-col items-end relative z-10">
-                  <div
-                    className={`text-base font-black font-mono tracking-tighter ${textColor} flex items-center gap-1`}
-                  >
-                    {isReceivable ? (
-                      <TrendingUp className="w-3 h-3" />
-                    ) : (
-                      <TrendingDown className="w-3 h-3" />
-                    )}
-                    {formatCurrency(Math.abs(transaction.amount))}
-                  </div>
-                  <div
-                    className={`text-[9px] font-black uppercase tracking-[0.1em] mt-1 px-2 py-0.5 rounded-md ${
-                      isPaid
-                        ? "bg-slate-100 text-slate-500 dark:bg-slate-800"
-                        : isReceivable
-                          ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-900/20"
-                          : "bg-indigo-50 text-indigo-600 dark:bg-indigo-900/20"
-                    }`}
-                  >
-                    {isPaid ? "পরিশোধিত" : isReceivable ? "পাওনা" : "জমা"}
-                  </div>
-                </div>
-              </m.div>
+                  <span className="flex shrink-0 flex-col items-end gap-1">
+                    <span
+                      className={`flex items-center gap-1 text-sm font-semibold tabular-nums sm:text-base ${amountColor}`}
+                    >
+                      {isReceivable ? (
+                        <TrendingUp
+                          aria-hidden="true"
+                          className="h-3.5 w-3.5"
+                        />
+                      ) : (
+                        <TrendingDown
+                          aria-hidden="true"
+                          className="h-3.5 w-3.5"
+                        />
+                      )}
+                      {formatCurrency(Math.abs(transaction.amount))}
+                    </span>
+                    <span
+                      className={`text-xs ${
+                        isPaid
+                          ? "text-slate-500"
+                          : isReceivable
+                            ? "text-emerald-700"
+                            : "text-indigo-700"
+                      }`}
+                    >
+                      {isPaid ? "পরিশোধিত" : isReceivable ? "পাওনা" : "জমা"}
+                    </span>
+                  </span>
+                </Link>
+              </li>
             );
           })}
-        </AnimatePresence>
-      </div>
-    </div>
+        </ul>
+      )}
+    </section>
   );
 };

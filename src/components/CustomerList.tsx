@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { CustomerSummary } from "@/types";
 import { formatCurrency, formatDateTime } from "@/lib/utils"; // Using formatDateTime for consistency
+import { getDailyCreditSummary } from "@/lib/dailyCreditSummary";
 import { m, AnimatePresence } from "@/lib/framer";
 import { useRouter } from "next/navigation";
 import {
@@ -17,6 +18,7 @@ import {
   ChevronLeft,
   ChevronDown,
   CheckCircle2,
+  CalendarDays,
 } from "lucide-react";
 
 interface CustomerListProps {
@@ -176,15 +178,15 @@ export const CustomerList = ({
   }, [paginatedCustomers, baseHref, router]);
 
   return (
-    <div className="w-full mt-6 pb-24">
-      <div className="flex flex-col gap-6 mb-8 relative z-30">
+    <div className="w-full mt-5 pb-20">
+      <div className="flex flex-col gap-4 mb-6 relative z-30">
         {/* Header & Controls */}
-        <div className="flex items-center justify-between px-2">
+        <div className="flex items-center justify-between px-1">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 ring-1 ring-slate-200/50 dark:ring-white/5">
-              <Users className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 ring-1 ring-slate-200 dark:ring-white/5">
+              <Users className="w-4 h-4" />
             </div>
-            <span className="text-xs font-black text-slate-500 dark:text-slate-400 uppercase tracking-[0.2em]">
+            <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">
               গ্রাহক তালিকা ({filteredAndSortedCustomers.length})
             </span>
           </div>
@@ -195,7 +197,7 @@ export const CustomerList = ({
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => setIsSortOpen(!isSortOpen)}
-              className="flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300 bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/60 dark:border-white/5 px-4 py-2.5 rounded-2xl shadow-sm hover:border-primary-500/50 transition-all duration-300"
+              className="flex min-h-[44px] items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 px-3 rounded-xl hover:border-primary-500/50 transition-colors"
             >
               <ArrowIcon />
               <span>{getSortLabel(sortBy)}</span>
@@ -213,7 +215,7 @@ export const CustomerList = ({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 12, scale: 0.95 }}
                   transition={{ type: "spring", damping: 20, stiffness: 300 }}
-                  className="absolute right-0 top-full mt-3 w-52 bg-white/90 dark:bg-slate-900/90 backdrop-blur-2xl rounded-2xl shadow-2xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-white/5 overflow-hidden z-50 p-1.5"
+                  className="absolute right-0 top-full mt-2 w-52 bg-white dark:bg-slate-900 rounded-xl shadow-lg border border-slate-200 dark:border-white/10 overflow-hidden z-50 p-1"
                 >
                   {(
                     [
@@ -228,9 +230,9 @@ export const CustomerList = ({
                         setSortBy(option);
                         setIsSortOpen(false);
                       }}
-                      className={`w-full text-left px-4 py-2.5 text-xs font-bold rounded-xl transition-all duration-300 ${
+                      className={`w-full min-h-[44px] text-left px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
                         sortBy === option
-                          ? "bg-primary-500 text-white shadow-lg shadow-primary-500/20"
+                          ? "bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-300"
                           : "text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800"
                       }`}
                     >
@@ -244,7 +246,7 @@ export const CustomerList = ({
         </div>
 
         {/* Filter Pills */}
-        <div className="flex gap-3 px-1 overflow-x-auto pb-4 scrollbar-hide">
+        <div className="flex gap-2 px-1 overflow-x-auto pb-1 scrollbar-hide">
           <FilterPill
             active={filterStatus === "all"}
             onClick={() => setFilterStatus("all")}
@@ -265,7 +267,7 @@ export const CustomerList = ({
         </div>
       </div>
 
-      <div className="space-y-4 px-1 relative z-10">
+      <div className="space-y-3 px-1 relative z-10">
         <AnimatePresence mode="popLayout">
           {paginatedCustomers.map((customer, index) => {
             const totalBaki = customer.transactions
@@ -274,6 +276,7 @@ export const CustomerList = ({
 
             const balance = totalBaki;
             const isPaidOff = Math.abs(balance) < 0.01;
+            const todayCredit = getDailyCreditSummary(customer.transactions);
 
             // SaaS Color Palette
             const statusColor = isPaidOff
@@ -303,7 +306,15 @@ export const CustomerList = ({
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ delay: index * 0.05, duration: 0.4 }}
                 onClick={() => onSelectCustomer(customer.name)}
-                className="group relative bg-white/95 dark:bg-slate-900/50 backdrop-blur-2xl rounded-[2.5rem] p-6 shadow-sm hover:shadow-2xl hover:shadow-slate-200/60 dark:hover:shadow-none border border-slate-200/60 dark:border-white/5 cursor-pointer overflow-visible transition-all duration-500"
+                role="button"
+                tabIndex={0}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    onSelectCustomer(customer.name);
+                  }
+                }}
+                className="group relative w-full bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 text-left shadow-sm hover:shadow-md border border-slate-200 dark:border-white/10 cursor-pointer overflow-visible transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
               >
                 {/* Curved Indicator Bar */}
                 <div
@@ -313,7 +324,7 @@ export const CustomerList = ({
                 <div className="flex items-center gap-6">
                   {/* Modern Avatar (Alphabet) */}
                   <div
-                    className={`w-12 h-12 rounded-2xl ${statusBg} flex items-center justify-center border-2 border-white dark:border-slate-800 shadow-lg shrink-0 group-hover:scale-110 transition-transform duration-500`}
+                    className={`w-11 h-11 rounded-xl ${statusBg} flex items-center justify-center border border-white dark:border-slate-800 shrink-0`}
                   >
                     <span className={`text-lg font-black ${statusColor}`}>
                       {customer.name.charAt(0).toUpperCase()}
@@ -323,41 +334,52 @@ export const CustomerList = ({
                   <div className="flex-1 min-w-0">
                     {/* Top Row: Name */}
                     <div className="flex items-center justify-between gap-4">
-                      <h3 className="text-2xl font-black text-slate-900 dark:text-slate-100 truncate tracking-tighter leading-tight group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                      <h3 className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-slate-100 truncate leading-tight group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
                         {customer.name}
                       </h3>
                     </div>
 
                     {/* Tags: Date and Transaction Count */}
-                    <div className="mt-3 flex items-center gap-2 flex-wrap">
-                      <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200/50 dark:border-white/5 text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest">
+                    <div className="mt-2 flex items-center gap-2 flex-wrap text-xs">
+                      <div className="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
                         <Clock className="w-3.5 h-3.5" />
                         {formatDateTime(
                           customer.lastTransaction || new Date().toISOString(),
                         )}
                       </div>
-                      <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50/80 dark:bg-indigo-900/20 border border-indigo-100/50 dark:border-indigo-500/10 text-[10px] font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-widest">
+                      <span className="text-slate-300 dark:text-slate-600">·</span>
+                      <div className="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
                         <ArrowUpDown className="w-3.5 h-3.5" />
                         {customer.transactions.length} টি লেনদেন
                       </div>
                     </div>
 
+                    <div className={`mt-2 inline-flex items-center gap-1.5 text-xs ${todayCredit.count > 0 ? "text-emerald-700 dark:text-emerald-400" : "text-slate-500 dark:text-slate-400"}`}>
+                      <CalendarDays className="w-3.5 h-3.5" />
+                      <span>
+                        আজ {new Intl.NumberFormat("bn-BD").format(todayCredit.count)} বার
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span>{formatCurrency(todayCredit.total)}</span>
+                      <span className="text-slate-500 dark:text-slate-400">পাওনা</span>
+                    </div>
+
                     {/* Bottom Row: Amount and Status */}
-                    <div className="mt-5 flex items-center gap-4">
+                    <div className="mt-3 flex items-center gap-3">
                       <div
-                        className={`text-3xl font-black font-mono tracking-tighter tabular-nums ${statusColor} leading-none`}
+                        className={`text-2xl font-semibold font-mono tabular-nums ${statusColor} leading-none`}
                       >
                         {formatCurrency(Math.abs(balance))}
                       </div>
                       <div className="shrink-0">
                         {isPaidOff ? (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-100/50 dark:bg-emerald-900/30 text-[10px] font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400 ring-1 ring-emerald-500/20">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100/70 dark:bg-emerald-900/30 text-xs font-medium text-emerald-700 dark:text-emerald-400 ring-1 ring-emerald-500/20">
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             পরিশোধিত
                           </span>
                         ) : (
                           <span
-                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl ${balance > 0 ? "bg-emerald-100/50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 ring-emerald-500/20" : "bg-indigo-100/50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 ring-indigo-500/20"} text-[10px] font-black uppercase tracking-widest ring-1`}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full ${balance > 0 ? "bg-emerald-100/70 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 ring-emerald-500/20" : "bg-indigo-100/70 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400 ring-indigo-500/20"} text-xs font-medium ring-1`}
                           >
                             {balance > 0 ? (
                               <>
@@ -377,8 +399,8 @@ export const CustomerList = ({
                   </div>
 
                   {/* Action Arrow (Centered with Avatar) */}
-                  <div className="h-10 w-10 rounded-xl bg-slate-100/50 dark:bg-slate-800/50 flex items-center justify-center text-slate-300 group-hover:bg-primary-500 group-hover:text-white group-hover:shadow-xl group-hover:shadow-primary-500/30 group-hover:scale-110 group-active:scale-95 transition-all duration-500 shrink-0">
-                    <ChevronRight className="w-5 h-5" />
+                  <div className="h-9 w-9 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 group-hover:text-primary-600 transition-colors shrink-0">
+                    <ChevronRight className="w-4 h-4" />
                   </div>
                 </div>
               </m.div>
@@ -391,10 +413,10 @@ export const CustomerList = ({
           <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="py-20 text-center"
+            className="py-14 text-center"
           >
-            <div className="w-20 h-20 rounded-3xl bg-slate-50 dark:bg-slate-800 flex items-center justify-center text-slate-300 mx-auto mb-4">
-              <Users className="w-10 h-10" />
+            <div className="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 mx-auto mb-4">
+              <Users className="w-7 h-7" />
             </div>
             <p className="text-slate-400 font-bold">কোনো গ্রাহক পাওয়া যায়নি</p>
           </m.div>
@@ -403,17 +425,17 @@ export const CustomerList = ({
 
       {/* Pagination (Simplified SaaS Style) */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-center gap-6 mt-12 pt-8 border-t border-slate-100 dark:border-white/5 relative z-10">
+        <div className="flex items-center justify-center gap-3 mt-8 pt-5 border-t border-slate-200 dark:border-white/10 relative z-10">
           <m.button
             whileHover={{ x: -2 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => changePage(Math.max(1, currentPage - 1))}
             disabled={currentPage === 1}
-            className="px-6 py-2.5 text-xs font-black uppercase tracking-widest text-slate-500 hover:text-primary-600 disabled:opacity-30 transition-all duration-300 bg-white/60 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl border border-slate-200/60 dark:border-white/5"
+            className="min-h-[44px] px-4 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-primary-600 disabled:opacity-40 transition-colors bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-white/10"
           >
             পূর্ববর্তী
           </m.button>
-          <span className="text-[10px] font-black font-mono text-slate-400 bg-slate-50 dark:bg-slate-800 px-4 py-1.5 rounded-full border border-slate-100 dark:border-white/5">
+          <span className="text-sm font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-lg">
             {currentPage} <span className="opacity-30 mx-1">/</span>{" "}
             {totalPages}
           </span>
@@ -424,7 +446,7 @@ export const CustomerList = ({
               changePage(Math.min(totalPages, currentPage + 1))
             }
             disabled={currentPage === totalPages}
-            className="px-6 py-2.5 text-xs font-black uppercase tracking-widest text-slate-500 hover:text-primary-600 disabled:opacity-30 transition-all duration-300 bg-white/60 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl border border-slate-200/60 dark:border-white/5"
+            className="min-h-[44px] px-4 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-primary-600 disabled:opacity-40 transition-colors bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-white/10"
           >
             পরবর্তী
           </m.button>
@@ -440,10 +462,10 @@ const FilterPill = ({ active, onClick, label, dotColor }: any) => (
     whileHover={{ y: -2 }}
     whileTap={{ scale: 0.95 }}
     onClick={onClick}
-    className={`flex items-center gap-2.5 px-5 py-2.5 rounded-[1.25rem] text-xs font-black uppercase tracking-widest transition-all duration-300 ${
+    className={`min-h-[44px] flex items-center gap-2 px-4 rounded-xl text-sm font-medium transition-colors ${
       active
-        ? "bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xl shadow-slate-200 dark:shadow-none"
-        : "bg-white/60 dark:bg-slate-800/60 backdrop-blur-md text-slate-500 hover:text-slate-900 dark:hover:text-white border border-slate-200/60 dark:border-white/5 hover:border-primary-500/50"
+        ? "bg-slate-900 dark:bg-white text-white dark:text-slate-900"
+        : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10 hover:border-primary-500/50"
     }`}
   >
     {dotColor && <div className={`w-2 h-2 rounded-full ${dotColor}`} />}
