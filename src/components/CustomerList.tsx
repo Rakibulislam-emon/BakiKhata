@@ -431,7 +431,7 @@ export const CustomerList = ({
             whileTap={{ scale: 0.95 }}
             onClick={() => changePage(Math.max(1, currentPage - 1))}
             disabled={currentPage === 1}
-            className="min-h-[44px] px-4 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-primary-600 disabled:opacity-40 transition-colors bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-white/10"
+            className="min-h-[44px] px-4 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-primary-600 disabled:opacity-70 transition-colors bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-white/10"
           >
             পূর্ববর্তী
           </m.button>
@@ -446,7 +446,7 @@ export const CustomerList = ({
               changePage(Math.min(totalPages, currentPage + 1))
             }
             disabled={currentPage === totalPages}
-            className="min-h-[44px] px-4 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-primary-600 disabled:opacity-40 transition-colors bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-white/10"
+            className="min-h-[44px] px-4 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-primary-600 disabled:opacity-70 transition-colors bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-white/10"
           >
             পরবর্তী
           </m.button>

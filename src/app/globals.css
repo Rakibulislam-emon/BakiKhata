@@ -35,31 +35,31 @@
 
   html.dark {
     color-scheme: dark;
-    --background: 222 24% 9%;
-    --foreground: 210 20% 96%;
-    --card: 222 21% 12%;
-    --card-foreground: 210 20% 96%;
-    --surface-deep: 222 47% 11%;
-    --popover: 222 21% 12%;
-    --popover-foreground: 210 20% 96%;
-    --primary: 158 64% 45%;
-    --primary-foreground: 160 30% 8%;
-    --secondary: 218 18% 17%;
-    --secondary-foreground: 210 20% 94%;
-    --muted: 218 18% 17%;
-    --muted-foreground: 215 14% 68%;
-    --accent: 218 18% 19%;
-    --accent-foreground: 210 20% 96%;
-    --destructive: 0 62% 42%;
+    --background: 220 16% 9%;
+    --foreground: 210 16% 93%;
+    --card: 220 14% 13%;
+    --card-foreground: 210 16% 93%;
+    --surface-deep: 220 15% 11%;
+    --popover: 220 13% 16%;
+    --popover-foreground: 210 16% 93%;
+    --primary: 155 42% 46%;
+    --primary-foreground: 160 24% 8%;
+    --secondary: 220 12% 19%;
+    --secondary-foreground: 210 14% 88%;
+    --muted: 220 12% 19%;
+    --muted-foreground: 215 11% 66%;
+    --accent: 220 12% 22%;
+    --accent-foreground: 210 16% 93%;
+    --destructive: 0 48% 42%;
     --destructive-foreground: 0 0% 98%;
-    --border: 216 16% 22%;
-    --input: 216 16% 22%;
-    --ring: 158 64% 52%;
-    --chart-1: 158 64% 52%;
-    --chart-2: 243 75% 68%;
-    --chart-3: 36 85% 62%;
-    --chart-4: 190 70% 55%;
-    --chart-5: 340 75% 62%;
+    --border: 220 10% 24%;
+    --input: 220 10% 24%;
+    --ring: 155 42% 52%;
+    --chart-1: 155 42% 54%;
+    --chart-2: 205 36% 62%;
+    --chart-3: 38 55% 61%;
+    --chart-4: 185 40% 58%;
+    --chart-5: 340 38% 62%;
   }
 
   html {
@@ -154,47 +154,47 @@
   }
 
   html.dark .text-slate-200 {
-    color: hsl(var(--border));
+    color: hsl(var(--secondary-foreground));
   }
 
   html.dark .bg-red-50 {
-    background-color: hsl(0 55% 18%);
+    background-color: hsl(0 38% 17%);
   }
 
   html.dark .text-red-800 {
-    color: hsl(0 80% 82%);
+    color: hsl(0 55% 78%);
   }
 
   html.dark .border-red-200 {
-    border-color: hsl(0 48% 32%);
+    border-color: hsl(0 34% 29%);
   }
 
   html.dark .bg-emerald-50 {
-    background-color: hsl(158 45% 17%);
+    background-color: hsl(155 30% 16%);
   }
 
   html.dark .text-emerald-700,
   html.dark .text-emerald-800 {
-    color: hsl(158 58% 70%);
+    color: hsl(155 38% 69%);
   }
 
   html.dark .border-emerald-100,
   html.dark .border-emerald-200 {
-    border-color: hsl(158 42% 29%);
+    border-color: hsl(155 28% 28%);
   }
 
   html.dark .bg-indigo-50 {
-    background-color: hsl(243 35% 20%);
+    background-color: hsl(215 24% 19%);
   }
 
   html.dark .text-indigo-700,
   html.dark .text-indigo-800 {
-    color: hsl(243 85% 80%);
+    color: hsl(210 38% 76%);
   }
 
   html.dark .border-indigo-100,
   html.dark .border-indigo-200 {
-    border-color: hsl(243 35% 34%);
+    border-color: hsl(215 22% 32%);
   }
 
   html.dark .text-slate-500,

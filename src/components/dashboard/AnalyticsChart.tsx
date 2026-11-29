@@ -136,12 +136,12 @@ export function AnalyticsChart({ data }: AnalyticsChartProps) {
           >
             <defs>
               <linearGradient id="colorReceivable" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#10b981" stopOpacity={0.3} />
-                <stop offset="95%" stopColor="#10b981" stopOpacity={0} />
+                <stop offset="5%" stopColor="hsl(var(--chart-1))" stopOpacity={0.3} />
+                <stop offset="95%" stopColor="hsl(var(--chart-1))" stopOpacity={0} />
               </linearGradient>
               <linearGradient id="colorPayable" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#4f46e5" stopOpacity={0.3} />
-                <stop offset="95%" stopColor="#4f46e5" stopOpacity={0} />
+                <stop offset="5%" stopColor="hsl(var(--chart-2))" stopOpacity={0.3} />
+                <stop offset="95%" stopColor="hsl(var(--chart-2))" stopOpacity={0} />
               </linearGradient>
             </defs>
             <CartesianGrid
@@ -183,7 +183,7 @@ export function AnalyticsChart({ data }: AnalyticsChartProps) {
               type="monotone"
               dataKey="receivable"
               name="receivable"
-              stroke="#10b981"
+              stroke="hsl(var(--chart-1))"
               strokeWidth={2}
               fillOpacity={1}
               fill="url(#colorReceivable)"
@@ -191,7 +191,7 @@ export function AnalyticsChart({ data }: AnalyticsChartProps) {
               hide={!activeSeries.receivable}
               activeDot={{
                 r: 6,
-                stroke: "#10b981",
+                stroke: "hsl(var(--chart-1))",
                 strokeWidth: 2,
                 fill: "#fff",
               }}
@@ -200,7 +200,7 @@ export function AnalyticsChart({ data }: AnalyticsChartProps) {
               type="monotone"
               dataKey="payable"
               name="payable"
-              stroke="#4f46e5"
+              stroke="hsl(var(--chart-2))"
               strokeWidth={2}
               fillOpacity={1}
               fill="url(#colorPayable)"
@@ -208,7 +208,7 @@ export function AnalyticsChart({ data }: AnalyticsChartProps) {
               hide={!activeSeries.payable}
               activeDot={{
                 r: 6,
-                stroke: "#4f46e5",
+                stroke: "hsl(var(--chart-2))",
                 strokeWidth: 2,
                 fill: "#fff",
               }}
